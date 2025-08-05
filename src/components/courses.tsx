@@ -19,7 +19,7 @@ import { BookOpen, CalendarDays, Clock, User } from 'lucide-react';
 const courses = [
   {
     title: 'Full-Stack Java Developer',
-    instructor: 'John Doe',
+    instructor: 'Arjun Kumar',
     schedule: 'Mon, Wed, Fri | 6-8 PM',
     image: 'https://placehold.co/600x400.png',
     dataAiHint: 'java code editor',
@@ -34,7 +34,7 @@ const courses = [
   },
   {
     title: 'Full-Stack Python Developer',
-    instructor: 'Jane Smith',
+    instructor: 'Lakshmi Iyer',
     schedule: 'Tue, Thu | 7-9 PM',
     image: 'https://placehold.co/600x400.png',
     dataAiHint: 'python code screen',
@@ -94,7 +94,7 @@ const courses = [
   },
   {
     title: 'SQL Developer',
-    instructor: 'Robert Davis',
+    instructor: 'Prakash Rao',
     schedule: 'Fri | 10 AM - 1 PM',
     image: 'https://placehold.co/600x400.png',
     dataAiHint: 'database server query',

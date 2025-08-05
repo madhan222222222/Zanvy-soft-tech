@@ -4,35 +4,35 @@ import { Award, Building, MessageSquareQuote } from 'lucide-react';
 
 const testimonials = [
   {
-    name: 'Alex Johnson',
+    name: 'Priya Sharma',
     role: 'Software Engineer @ TechCorp',
-    quote: "SkillsElevate's placement team was phenomenal. They helped me polish my resume and prepared me for interviews, landing me my dream job!",
+    quote: "SkillsElevate's placement team was phenomenal. The mock interviews were tough but incredibly helpful. They helped me polish my resume and prepared me for every possible question, which landed me my dream job!",
     image: 'https://placehold.co/100x100.png',
-    dataAiHint: 'person smiling'
+    dataAiHint: 'software engineer smiling'
   },
   {
-    name: 'Maria Garcia',
+    name: 'Anusha Reddy',
     role: 'Data Analyst @ DataDriven Inc.',
-    quote: 'The real-time project internship was a game-changer. It gave me the confidence and practical skills that employers were looking for.',
+    quote: 'The real-time project internship was a game-changer. It gave me the confidence and practical skills that employers were looking for. I could speak about my work with authority during interviews.',
     image: 'https://placehold.co/100x100.png',
-    dataAiHint: 'woman professional'
+    dataAiHint: 'data analyst professional'
   },
   {
     name: 'Chen Wei',
     role: 'Cloud Architect @ CloudNine',
     quote: 'From learning to certification and finally to getting a job, SkillsElevate supported me at every step. 100% genuine assistance as promised.',
     image: 'https://placehold.co/100x100.png',
-    dataAiHint: 'man professional'
+    dataAiHint: 'cloud architect professional'
   },
 ];
 
 const partners = [
-  { name: 'TechCorp', logo: 'https://placehold.co/150x50.png', dataAiHint: 'company logo' },
-  { name: 'DataDriven Inc.', logo: 'https://placehold.co/150x50.png', dataAiHint: 'corporate brand' },
-  { name: 'CloudNine Solutions', logo: 'https://placehold.co/150x50.png', dataAiHint: 'tech company' },
-  { name: 'InnovateX', logo: 'https://placehold.co/150x50.png', dataAiHint: 'startup logo' },
-  { name: 'QuantumLeap', logo: 'https://placehold.co/150x50.png', dataAiHint: 'innovation brand' },
-  { name: 'NextGen Systems', logo: 'https://placehold.co/150x50.png', dataAiHint: 'systems logo' },
+  { name: 'TechCorp', logo: 'https://placehold.co/150x50.png', dataAiHint: 'tech company logo' },
+  { name: 'DataDriven Inc.', logo: 'https://placehold.co/150x50.png', dataAiHint: 'data analytics logo' },
+  { name: 'CloudNine Solutions', logo: 'https://placehold.co/150x50.png', dataAiHint: 'cloud services logo' },
+  { name: 'InnovateX', logo: 'https://placehold.co/150x50.png', dataAiHint: 'startup tech logo' },
+  { name: 'QuantumLeap', logo: 'https://placehold.co/150x50.png', dataAiHint: 'innovation brand logo' },
+  { name: 'NextGen Systems', logo: 'https://placehold.co/150x50.png', dataAiHint: 'systems integration logo' },
 ];
 
 export default function Placements() {
