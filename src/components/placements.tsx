@@ -1,7 +1,7 @@
 
 import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Award, Briefcase, CheckCircle, GraduationCap } from 'lucide-react';
+import { Award, Briefcase, GraduationCap } from 'lucide-react';
 
 const testimonials = [
   {
