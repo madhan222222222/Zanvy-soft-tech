@@ -74,19 +74,9 @@ export default function Placements() {
           {testimonials.map((t) => (
             <Card key={t.name}>
               <CardHeader>
-                <div className="flex items-center gap-4">
-                  <Image
-                    src={t.image}
-                    width={80}
-                    height={80}
-                    alt={t.name}
-                    data-ai-hint={t.dataAiHint}
-                    className="rounded-full"
-                  />
-                  <div>
-                    <CardTitle>{t.name}</CardTitle>
-                    <CardDescription>{t.role}</CardDescription>
-                  </div>
+                <div>
+                  <CardTitle>{t.name}</CardTitle>
+                  <CardDescription>{t.role}</CardDescription>
                 </div>
               </CardHeader>
               <CardContent>
