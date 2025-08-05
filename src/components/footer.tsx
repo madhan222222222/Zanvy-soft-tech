@@ -1,6 +1,5 @@
 import Link from 'next/link';
-import { GraduationCap, Twitter, Linkedin, Github } from 'lucide-react';
-import { Button } from './ui/button';
+import { GraduationCap } from 'lucide-react';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -15,23 +14,7 @@ export default function Footer() {
         <p className="text-sm text-muted-foreground">
           © {currentYear} SkillsElevate. All rights reserved.
         </p>
-        <div className="flex items-center gap-2">
-            <Button variant="ghost" size="icon" asChild>
-                <Link href="#" aria-label="Twitter">
-                    <Twitter className="h-5 w-5"/>
-                </Link>
-            </Button>
-            <Button variant="ghost" size="icon" asChild>
-                <Link href="#" aria-label="LinkedIn">
-                    <Linkedin className="h-5 w-5"/>
-                </Link>
-            </Button>
-             <Button variant="ghost" size="icon" asChild>
-                <Link href="#" aria-label="GitHub">
-                    <Github className="h-5 w-5"/>
-                </Link>
-            </Button>
-        </div>
+        <div />
       </div>
     </footer>
   );
