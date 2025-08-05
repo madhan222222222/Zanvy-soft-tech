@@ -5,22 +5,22 @@ import { Award, Briefcase, CheckCircle, GraduationCap } from 'lucide-react';
 
 const testimonials = [
   {
-    name: 'Priya Sharma',
-    role: 'Software Engineer @ TechCorp',
+    name: 'Mugesh',
+    role: 'Frontend Developer @ TechCorp',
     quote: "SkillsElevate's placement team was phenomenal. The mock interviews were tough but incredibly helpful. They helped me polish my resume and prepared me for every possible question, which landed me my dream job!",
     image: 'https://placehold.co/100x100.png',
-    dataAiHint: 'smiling woman professional'
+    dataAiHint: 'smiling man professional'
   },
   {
-    name: 'Anusha Reddy',
-    role: 'Data Analyst @ DataDriven Inc.',
+    name: 'Kiran',
+    role: 'Python Fullstack Developer @ DataDriven Inc.',
     quote: 'The real-time project internship was a game-changer. It gave me the confidence and practical skills that employers were looking for. I could speak about my work with authority during interviews.',
     image: 'https://placehold.co/100x100.png',
-    dataAiHint: 'professional woman smiling'
+    dataAiHint: 'professional man smiling'
   },
   {
-    name: 'Chen Wei',
-    role: 'Cloud Architect @ CloudNine',
+    name: 'Ragu',
+    role: 'AI & ML Developer @ CloudNine',
     quote: 'From learning to certification and finally to getting a job, SkillsElevate supported me at every step. 100% genuine assistance as promised.',
     image: 'https://placehold.co/100x100.png',
     dataAiHint: 'professional man smiling'
