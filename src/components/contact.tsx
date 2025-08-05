@@ -1,9 +1,11 @@
 
 'use client';
 
-import { useForm } from 'react-hook-form';
+import { useActionState, useEffect } from 'react';
+import { useFormStatus } from 'react-dom';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
+import { useForm } from 'react-hook-form';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -19,6 +21,8 @@ import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { Card, CardContent } from './ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
+import { saveContactMessage } from '@/app/contact-actions';
+import { Loader2 } from 'lucide-react';
 
 const courses = [
   'Full-Stack Java Developer',
@@ -37,30 +41,59 @@ const formSchema = z.object({
   message: z.string().min(10, { message: 'Message must be at least 10 characters.' }),
 });
 
+type FormSchemaType = z.infer<typeof formSchema>;
+
+const initialState = {
+  message: '',
+  errors: null,
+};
+
+function SubmitButton() {
+  const { pending } = useFormStatus();
+
+  return (
+    <Button type="submit" disabled={pending} className="w-full">
+      {pending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+      Send Message
+    </Button>
+  );
+}
+
+
 export default function Contact() {
   const { toast } = useToast();
-  const form = useForm<z.infer<typeof formSchema>>({
+  const form = useForm<FormSchemaType>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       name: '',
       email: '',
       mobile: '',
       message: '',
+      course: undefined,
     },
   });
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values);
-    // TODO: Add your logic here to send data to a Google Sheet.
-    // This typically involves a server-side function (e.g., a Next.js API route or Server Action)
-    // that uses the Google Sheets API.
+  const onSubmit = async (values: FormSchemaType) => {
+    const formData = new FormData();
+    Object.entries(values).forEach(([key, value]) => {
+      formData.append(key, value);
+    });
+
+    // This is a placeholder for the server action.
+    // In a real application, you would call your server action here.
+    // For now, we'll just log to the console and show a toast.
+    console.log('Form values:', values);
+
+    // TODO: This is where you would call a server action to send the data to a Google Sheet.
+    // Example: await sendToGoogleSheet(values);
 
     toast({
       title: 'Message Sent!',
       description: "We've received your message and will get back to you shortly.",
     });
     form.reset();
-  }
+  };
+
 
   return (
     <section id="contact" className="w-full py-12 md:py-24 lg:py-32">
