@@ -4,9 +4,6 @@
 import { z } from 'zod';
 import { GoogleSpreadsheet } from 'google-spreadsheet';
 import { JWT } from 'google-auth-library';
-import { config } from 'dotenv';
-
-config();
 
 const contactSchema = z.object({
   name: z.string().min(2, { message: 'Name must be at least 2 characters.' }),
