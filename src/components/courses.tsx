@@ -92,6 +92,21 @@ const courses = [
       'Component Design & Storybook',
     ],
   },
+  {
+    title: 'SQL Developer',
+    instructor: 'Robert Davis',
+    schedule: 'Fri | 10 AM - 1 PM',
+    image: 'https://placehold.co/600x400.png',
+    dataAiHint: 'database server query',
+    tags: ['Live', 'Online'],
+    syllabus: [
+      'SQL Fundamentals & Advanced SQL',
+      'Database Design & Normalization',
+      'Query Optimization & Performance Tuning',
+      'Stored Procedures, Triggers, & Functions',
+      'ETL Processes with SQL',
+    ],
+  },
 ];
 
 export default function Courses() {
