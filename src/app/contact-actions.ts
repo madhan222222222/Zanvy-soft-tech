@@ -4,6 +4,9 @@
 import { z } from 'zod';
 import { GoogleSpreadsheet } from 'google-spreadsheet';
 import { JWT } from 'google-auth-library';
+import { config } from 'dotenv';
+
+config();
 
 const contactSchema = z.object({
   name: z.string().min(2, { message: 'Name must be at least 2 characters.' }),
@@ -45,32 +48,24 @@ export async function saveContactMessage(
 
   const contactData = validatedFields.data;
 
-  try {
-    // =================================================================
-    // TODO: Implement your Google Sheets API logic here.
-    //
-    // 1. Follow this guide to set up a service account and get credentials:
-    //    https://theoephraim.github.io/node-google-spreadsheet/#/getting-started/authentication
-    //
-    // 2. Create a .env.local file in your project's root directory and add
-    //    your service account credentials to it like this:
-    //
-    //    GOOGLE_SERVICE_ACCOUNT_EMAIL="your-service-account-email@...gserviceaccount.com"
-    //    GOOGLE_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\n..."
-    //
-    // 3. Uncomment the code below and it should work.
-    // =================================================================
+  const { GOOGLE_SERVICE_ACCOUNT_EMAIL, GOOGLE_PRIVATE_KEY } = process.env;
 
+  if (!GOOGLE_SERVICE_ACCOUNT_EMAIL || !GOOGLE_PRIVATE_KEY) {
+    console.error('Google credentials are not set in environment variables.');
+    return { message: 'Error: Server configuration is incomplete. Please contact support.' };
+  }
+
+  try {
     const serviceAccountAuth = new JWT({
-      email: process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL,
-      key: process.env.GOOGLE_PRIVATE_KEY?.replace(/\\n/g, '\n'),
+      email: GOOGLE_SERVICE_ACCOUNT_EMAIL,
+      key: GOOGLE_PRIVATE_KEY.replace(/\\n/g, '\n'),
       scopes: ['https://www.googleapis.com/auth/spreadsheets'],
     });
 
     const doc = new GoogleSpreadsheet('16OqDVdHOe09zVsQuwDAfvXcRcMruAyVHxJEND9gDIkE', serviceAccountAuth);
 
     await doc.loadInfo();
-    const sheet = doc.sheetsByIndex[0]; // or use doc.sheetsById[id] or doc.sheetsByTitle[title]
+    const sheet = doc.sheetsByIndex[0]; 
     
     await sheet.addRow({
         Timestamp: new Date().toISOString(),
