@@ -1,14 +1,14 @@
 
 'use client';
 
-import { useFormState, useFormStatus } from 'react-dom';
+import { useActionState, useEffect } from 'react';
+import { useFormStatus } from 'react-dom';
 import { getCourseRecommendation } from '@/app/actions';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { Loader2, Sparkles } from 'lucide-react';
-import { useEffect } from 'react';
 import { useToast } from '@/hooks/use-toast';
 
 const initialState = {
@@ -37,7 +37,7 @@ function SubmitButton() {
 }
 
 export default function Recommendations() {
-  const [state, formAction] = useFormState(getCourseRecommendation, initialState);
+  const [state, formAction] = useActionState(getCourseRecommendation, initialState);
   const { toast } = useToast();
 
   useEffect(() => {
