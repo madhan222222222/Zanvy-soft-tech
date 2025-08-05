@@ -61,7 +61,6 @@ export async function saveContactMessage(
     // 3. Uncomment the code below and it should work.
     // =================================================================
 
-    /*
     const serviceAccountAuth = new JWT({
       email: process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL,
       key: process.env.GOOGLE_PRIVATE_KEY?.replace(/\\n/g, '\n'),
@@ -81,9 +80,6 @@ export async function saveContactMessage(
         Course: contactData.course,
         Message: contactData.message,
     });
-    */
-
-    console.log('Simulating saving data:', contactData);
 
     return { message: 'Success! Your message has been sent.' };
   } catch (error) {
