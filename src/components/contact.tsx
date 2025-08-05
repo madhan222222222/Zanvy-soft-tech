@@ -82,11 +82,21 @@ export default function Contact() {
       });
       form.reset();
     } else if (state.message.startsWith('Error')) {
-      toast({
-        variant: 'destructive',
-        title: 'An error occurred',
-        description: state.message,
-      });
+       if (state.errors) {
+        Object.keys(state.errors).forEach((key) => {
+          const field = key as keyof FormSchemaType;
+          const message = state.errors?.[field]?.[0]
+          if(message) {
+            form.setError(field, { type: 'manual', message });
+          }
+        });
+      } else {
+        toast({
+          variant: 'destructive',
+          title: 'An error occurred',
+          description: state.message,
+        });
+      }
     }
   }, [state, toast, form]);
 
