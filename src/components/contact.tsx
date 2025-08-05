@@ -112,15 +112,6 @@ export default function Contact() {
               <form
                 action={formAction}
                 className="space-y-6"
-                onSubmit={form.handleSubmit(() => {
-                  const formData = new FormData();
-                  const values = form.getValues();
-                  Object.entries(values).forEach(([key, value]) => {
-                    formData.append(key, value);
-                  });
-                  // @ts-ignore
-                  formAction(formData);
-                })}
               >
                 <FormField
                   control={form.control}
