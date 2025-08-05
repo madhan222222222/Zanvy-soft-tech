@@ -3,9 +3,9 @@
 
 import { useActionState, useEffect } from 'react';
 import { useFormStatus } from 'react-dom';
+import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { useForm } from 'react-hook-form';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -59,9 +59,10 @@ function SubmitButton() {
   );
 }
 
-
 export default function Contact() {
   const { toast } = useToast();
+  const [state, formAction] = useActionState(saveContactMessage, initialState);
+
   const form = useForm<FormSchemaType>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -73,27 +74,21 @@ export default function Contact() {
     },
   });
 
-  const onSubmit = async (values: FormSchemaType) => {
-    const formData = new FormData();
-    Object.entries(values).forEach(([key, value]) => {
-      formData.append(key, value);
-    });
-
-    // This is a placeholder for the server action.
-    // In a real application, you would call your server action here.
-    // For now, we'll just log to the console and show a toast.
-    console.log('Form values:', values);
-
-    // TODO: This is where you would call a server action to send the data to a Google Sheet.
-    // Example: await sendToGoogleSheet(values);
-
-    toast({
-      title: 'Message Sent!',
-      description: "We've received your message and will get back to you shortly.",
-    });
-    form.reset();
-  };
-
+  useEffect(() => {
+    if (state.message.startsWith('Success')) {
+      toast({
+        title: 'Message Sent!',
+        description: "We've received your message and will get back to you shortly.",
+      });
+      form.reset();
+    } else if (state.message.startsWith('Error')) {
+      toast({
+        variant: 'destructive',
+        title: 'An error occurred',
+        description: state.message,
+      });
+    }
+  }, [state, toast, form]);
 
   return (
     <section id="contact" className="w-full py-12 md:py-24 lg:py-32">
@@ -114,7 +109,19 @@ export default function Contact() {
           <Card>
             <CardContent className="p-6">
             <Form {...form}>
-              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+              <form
+                action={formAction}
+                className="space-y-6"
+                onSubmit={form.handleSubmit(() => {
+                  const formData = new FormData();
+                  const values = form.getValues();
+                  Object.entries(values).forEach(([key, value]) => {
+                    formData.append(key, value);
+                  });
+                  // @ts-ignore
+                  formAction(formData);
+                })}
+              >
                 <FormField
                   control={form.control}
                   name="name"
@@ -160,7 +167,7 @@ export default function Contact() {
                   render={({ field }) => (
                     <FormItem>
                       <FormLabel>Course Interested In</FormLabel>
-                       <Select onValueChange={field.onChange} defaultValue={field.value}>
+                       <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
                         <FormControl>
                           <SelectTrigger>
                             <SelectValue placeholder="Select a course" />
@@ -189,7 +196,7 @@ export default function Contact() {
                     </FormItem>
                   )}
                 />
-                <Button type="submit" className="w-full">Send Message</Button>
+                <SubmitButton />
               </form>
             </Form>
             </CardContent>
