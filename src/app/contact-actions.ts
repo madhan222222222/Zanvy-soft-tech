@@ -4,11 +4,11 @@
 import { z } from 'zod';
 
 const contactSchema = z.object({
-  name: z.string().min(2),
-  email: z.string().email(),
-  mobile: z.string().regex(/^\d{10}$/),
-  course: z.string(),
-  message: z.string().min(10),
+  name: z.string().min(2, { message: 'Name must be at least 2 characters.' }),
+  email: z.string().email({ message: 'Please enter a valid email address.' }),
+  mobile: z.string().regex(/^\d{10}$/, { message: 'Please enter a valid 10-digit mobile number.' }),
+  course: z.string({ required_error: 'Please select a course.' }).min(1, { message: 'Please select a course.' }),
+  message: z.string().min(10, { message: 'Message must be at least 10 characters.' }),
 });
 
 type ContactState = {

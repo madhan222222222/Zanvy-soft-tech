@@ -37,7 +37,7 @@ const formSchema = z.object({
   name: z.string().min(2, { message: 'Name must be at least 2 characters.' }),
   email: z.string().email({ message: 'Please enter a valid email address.' }),
   mobile: z.string().regex(/^\d{10}$/, { message: 'Please enter a valid 10-digit mobile number.' }),
-  course: z.string({ required_error: 'Please select a course.' }),
+  course: z.string({ required_error: 'Please select a course.' }).min(1, { message: 'Please select a course.' }),
   message: z.string().min(10, { message: 'Message must be at least 10 characters.' }),
 });
 
@@ -70,7 +70,7 @@ export default function Contact() {
       email: '',
       mobile: '',
       message: '',
-      course: undefined,
+      course: '',
     },
   });
 
@@ -83,13 +83,13 @@ export default function Contact() {
       form.reset();
     } else if (state.message.startsWith('Error')) {
        if (state.errors) {
-        Object.keys(state.errors).forEach((key) => {
+        for (const [key, value] of Object.entries(state.errors)) {
           const field = key as keyof FormSchemaType;
-          const message = state.errors?.[field]?.[0]
-          if(message) {
+          const message = value?.[0];
+          if (message) {
             form.setError(field, { type: 'manual', message });
           }
-        });
+        }
       } else {
         toast({
           variant: 'destructive',
