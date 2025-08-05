@@ -56,7 +56,11 @@ export async function saveContactMessage(
     });
     return { message: 'Success! Your message has been sent.' };
   } catch (error) {
-    console.error('Error adding document: ', error);
-    return { message: 'Error: Could not save your message. Please try again later.' };
+    console.error('Error adding document to Firestore: ', error);
+    // Provide a more specific error message to help with debugging.
+    const errorMessage = error instanceof Error ? error.message : 'An unknown error occurred.';
+    return { 
+        message: `Error: Could not save your message. Please check Firestore rules or configuration. Details: ${errorMessage}` 
+    };
   }
 }
