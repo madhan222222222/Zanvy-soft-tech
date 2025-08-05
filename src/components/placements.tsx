@@ -8,32 +8,28 @@ const testimonials = [
     name: 'Mugesh',
     role: 'Frontend Developer @ TechCorp',
     quote: "SkillsElevate's placement team was phenomenal. The mock interviews were tough but incredibly helpful. They helped me polish my resume and prepared me for every possible question, which landed me my dream job!",
-    image: 'https://placehold.co/100x100.png',
-    dataAiHint: 'smiling man professional'
   },
   {
     name: 'Kiran',
     role: 'Python Fullstack Developer @ DataDriven Inc.',
     quote: 'The real-time project internship was a game-changer. It gave me the confidence and practical skills that employers were looking for. I could speak about my work with authority during interviews.',
-    image: 'https://placehold.co/100x100.png',
-    dataAiHint: 'professional man smiling'
   },
   {
     name: 'Ragu',
     role: 'AI & ML Developer @ CloudNine',
     quote: 'From learning to certification and finally to getting a job, SkillsElevate supported me at every step. 100% genuine assistance as promised.',
-    image: 'https://placehold.co/100x100.png',
-    dataAiHint: 'professional man smiling'
   },
 ];
 
 const partners = [
-  { name: 'TechCorp', logo: 'https://placehold.co/150x50.png', dataAiHint: 'tech company logo' },
-  { name: 'DataDriven Inc.', logo: 'https://placehold.co/150x50.png', dataAiHint: 'data analytics logo' },
-  { name: 'CloudNine Solutions', logo: 'https://placehold.co/150x50.png', dataAiHint: 'cloud services logo' },
-  { name: 'InnovateX', logo: 'https://placehold.co/150x50.png', dataAiHint: 'tech startup logo' },
-  { name: 'QuantumLeap', logo: 'https://placehold.co/150x50.png', dataAiHint: 'innovation brand logo' },
-  { name: 'NextGen Systems', logo: 'https://placehold.co/150x50.png', dataAiHint: 'systems integration logo' },
+  { name: 'HCL', logo: 'https://placehold.co/150x50.png', dataAiHint: 'HCL logo' },
+  { name: 'Wipro', logo: 'https://placehold.co/150x50.png', dataAiHint: 'Wipro logo' },
+  { name: 'TCS', logo: 'https://placehold.co/150x50.png', dataAiHint: 'TCS logo' },
+  { name: 'Uber', logo: 'https://placehold.co/150x50.png', dataAiHint: 'Uber logo' },
+  { name: 'Zoho', logo: 'https://placehold.co/150x50.png', dataAiHint: 'Zoho logo' },
+  { name: 'Sutherland', logo: 'https://placehold.co/150x50.png', dataAiHint: 'Sutherland logo' },
+  { name: 'Happyworks', logo: 'https://placehold.co/150x50.png', dataAiHint: 'Happyworks logo' },
+  { name: 'Siemens', logo: 'https://placehold.co/150x50.png', dataAiHint: 'Siemens logo' },
 ];
 
 export default function Placements() {
