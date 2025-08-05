@@ -52,7 +52,7 @@ const courses = [
     instructor: 'Samuel Green',
     schedule: 'Sat, Sun | 10 AM - 1 PM',
     image: 'https://placehold.co/600x400.png',
-    dataAiHint: 'artificial intelligence brain',
+    dataAiHint: 'AI brain',
     tags: ['Live', 'Online'],
     syllabus: [
       'Python for Data Science',
@@ -67,7 +67,7 @@ const courses = [
     instructor: 'Emily White',
     schedule: 'Mon, Wed | 7-9 PM',
     image: 'https://placehold.co/600x400.png',
-    dataAiHint: 'javascript code lines',
+    dataAiHint: 'JavaScript code',
     tags: ['Live', 'Online'],
     syllabus: [
       'Modern JavaScript (ES6+)',
@@ -82,7 +82,7 @@ const courses = [
     instructor: 'Chris Brown',
     schedule: 'Tue, Thu | 6-8 PM',
     image: 'https://placehold.co/600x400.png',
-    dataAiHint: 'react code component',
+    dataAiHint: 'React code component',
     tags: ['Live', 'Online'],
     syllabus: [
       'React Fundamentals & Hooks',
@@ -97,7 +97,7 @@ const courses = [
     instructor: 'Prakash Rao',
     schedule: 'Fri | 10 AM - 1 PM',
     image: 'https://placehold.co/600x400.png',
-    dataAiHint: 'database server query',
+    dataAiHint: 'SQL database query',
     tags: ['Live', 'Online'],
     syllabus: [
       'SQL Fundamentals & Advanced SQL',

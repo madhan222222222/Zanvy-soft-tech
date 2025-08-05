@@ -8,21 +8,21 @@ const testimonials = [
     role: 'Software Engineer @ TechCorp',
     quote: "SkillsElevate's placement team was phenomenal. The mock interviews were tough but incredibly helpful. They helped me polish my resume and prepared me for every possible question, which landed me my dream job!",
     image: 'https://placehold.co/100x100.png',
-    dataAiHint: 'software engineer smiling'
+    dataAiHint: 'smiling woman professional'
   },
   {
     name: 'Anusha Reddy',
     role: 'Data Analyst @ DataDriven Inc.',
     quote: 'The real-time project internship was a game-changer. It gave me the confidence and practical skills that employers were looking for. I could speak about my work with authority during interviews.',
     image: 'https://placehold.co/100x100.png',
-    dataAiHint: 'data analyst professional'
+    dataAiHint: 'professional woman smiling'
   },
   {
     name: 'Chen Wei',
     role: 'Cloud Architect @ CloudNine',
     quote: 'From learning to certification and finally to getting a job, SkillsElevate supported me at every step. 100% genuine assistance as promised.',
     image: 'https://placehold.co/100x100.png',
-    dataAiHint: 'cloud architect professional'
+    dataAiHint: 'professional man smiling'
   },
 ];
 
@@ -30,7 +30,7 @@ const partners = [
   { name: 'TechCorp', logo: 'https://placehold.co/150x50.png', dataAiHint: 'tech company logo' },
   { name: 'DataDriven Inc.', logo: 'https://placehold.co/150x50.png', dataAiHint: 'data analytics logo' },
   { name: 'CloudNine Solutions', logo: 'https://placehold.co/150x50.png', dataAiHint: 'cloud services logo' },
-  { name: 'InnovateX', logo: 'https://placehold.co/150x50.png', dataAiHint: 'startup tech logo' },
+  { name: 'InnovateX', logo: 'https://placehold.co/150x50.png', dataAiHint: 'tech startup logo' },
   { name: 'QuantumLeap', logo: 'https://placehold.co/150x50.png', dataAiHint: 'innovation brand logo' },
   { name: 'NextGen Systems', logo: 'https://placehold.co/150x50.png', dataAiHint: 'systems integration logo' },
 ];

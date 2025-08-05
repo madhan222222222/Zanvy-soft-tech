@@ -30,7 +30,7 @@ export default function Hero() {
             width="600"
             height="400"
             alt="Hero"
-            data-ai-hint="students learning computer"
+            data-ai-hint="students learning computers"
             className="mx-auto aspect-video overflow-hidden rounded-xl object-cover sm:w-full lg:order-last"
           />
         </div>
