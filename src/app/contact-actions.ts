@@ -2,8 +2,6 @@
 'use server';
 
 import { z } from 'zod';
-import { GoogleSpreadsheet } from 'google-spreadsheet';
-import { JWT } from 'google-auth-library';
 
 const contactSchema = z.object({
   name: z.string().min(2, { message: 'Name must be at least 2 characters.' }),
@@ -43,39 +41,39 @@ export async function saveContactMessage(
     };
   }
 
-  const contactData = validatedFields.data;
+  const { name, email, mobile, course, message } = validatedFields.data;
+  const webAppUrl = process.env.APPS_SCRIPT_WEB_APP_URL;
 
-  const { GOOGLE_SERVICE_ACCOUNT_EMAIL, GOOGLE_PRIVATE_KEY } = process.env;
-
-  if (!GOOGLE_SERVICE_ACCOUNT_EMAIL || !GOOGLE_PRIVATE_KEY) {
-    console.error('Google credentials are not set in environment variables.');
+  if (!webAppUrl) {
+    console.error('Google Apps Script Web App URL is not set in environment variables.');
     return { message: 'Error: Server configuration is incomplete. Please contact support.' };
   }
 
   try {
-    const serviceAccountAuth = new JWT({
-      email: GOOGLE_SERVICE_ACCOUNT_EMAIL,
-      key: GOOGLE_PRIVATE_KEY.replace(/\\n/g, '\n'),
-      scopes: ['https://www.googleapis.com/auth/spreadsheets'],
+    const response = await fetch(webAppUrl, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        name,
+        email,
+        phone: mobile, // Matching the field in your Apps Script
+        course,
+        message,
+      }),
     });
 
-    const doc = new GoogleSpreadsheet('16OqDVdHOe09zVsQuwDAfvXcRcMruAyVHxJEND9gDIkE', serviceAccountAuth);
+    const result = await response.json();
 
-    await doc.loadInfo();
-    const sheet = doc.sheetsByIndex[0]; 
-    
-    await sheet.addRow({
-        Timestamp: new Date().toISOString(),
-        Name: contactData.name,
-        Email: contactData.email,
-        Mobile: contactData.mobile,
-        Course: contactData.course,
-        Message: contactData.message,
-    });
+    if (result.result !== 'Success') {
+      console.error('Error from Apps Script:', result);
+      throw new Error('The script returned an error.');
+    }
 
     return { message: 'Success! Your message has been sent.' };
   } catch (error) {
-    console.error('Error saving to sheet:', error);
+    console.error('Error sending data to Apps Script:', error);
     return { message: 'Error: Could not save your message. Please try again later.' };
   }
 }
