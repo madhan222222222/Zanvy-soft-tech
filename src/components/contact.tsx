@@ -1,21 +1,10 @@
 
 'use client';
 
-import { useActionState, useEffect } from 'react';
+import { useActionState, useEffect, useRef } from 'react';
 import { useFormStatus } from 'react-dom';
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { z } from 'zod';
 
 import { Button } from '@/components/ui/button';
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
@@ -23,6 +12,7 @@ import { Card, CardContent } from './ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
 import { saveContactMessage } from '@/app/contact-actions';
 import { Loader2 } from 'lucide-react';
+import { Label } from './ui/label';
 
 const courses = [
   'Full-Stack Java Developer',
@@ -32,16 +22,6 @@ const courses = [
   'React Developer',
   'SQL Developer',
 ];
-
-const formSchema = z.object({
-  name: z.string().min(2, { message: 'Name must be at least 2 characters.' }),
-  email: z.string().email({ message: 'Please enter a valid email address.' }),
-  mobile: z.string().regex(/^\d{10}$/, { message: 'Please enter a valid 10-digit mobile number.' }),
-  course: z.string({ required_error: 'Please select a course.' }).min(1, { message: 'Please select a course.' }),
-  message: z.string().min(10, { message: 'Message must be at least 10 characters.' }),
-});
-
-type FormSchemaType = z.infer<typeof formSchema>;
 
 const initialState = {
   message: '',
@@ -62,17 +42,7 @@ function SubmitButton() {
 export default function Contact() {
   const { toast } = useToast();
   const [state, formAction] = useActionState(saveContactMessage, initialState);
-
-  const form = useForm<FormSchemaType>({
-    resolver: zodResolver(formSchema),
-    defaultValues: {
-      name: '',
-      email: '',
-      mobile: '',
-      message: '',
-      course: '',
-    },
-  });
+  const formRef = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
     if (state.message.startsWith('Success')) {
@@ -80,25 +50,15 @@ export default function Contact() {
         title: 'Message Sent!',
         description: "We've received your message and will get back to you shortly.",
       });
-      form.reset();
-    } else if (state.message.startsWith('Error')) {
-       if (state.errors) {
-        for (const [key, value] of Object.entries(state.errors)) {
-          const field = key as keyof FormSchemaType;
-          const message = value?.[0];
-          if (message) {
-            form.setError(field, { type: 'manual', message });
-          }
-        }
-      } else {
+      formRef.current?.reset();
+    } else if (state.message.startsWith('Error') && !state.errors) {
         toast({
           variant: 'destructive',
           title: 'An error occurred',
           description: state.message,
         });
-      }
     }
-  }, [state, toast, form]);
+  }, [state, toast]);
 
   return (
     <section id="contact" className="w-full py-12 md:py-24 lg:py-32">
@@ -118,88 +78,51 @@ export default function Contact() {
           </div>
           <Card>
             <CardContent className="p-6">
-            <Form {...form}>
               <form
+                ref={formRef}
                 action={formAction}
                 className="space-y-6"
               >
-                <FormField
-                  control={form.control}
-                  name="name"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Name</FormLabel>
-                      <FormControl>
-                        <Input placeholder="Your Name" {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="email"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Email</FormLabel>
-                      <FormControl>
-                        <Input placeholder="your.email@example.com" {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="mobile"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Mobile Number</FormLabel>
-                      <FormControl>
-                        <Input placeholder="1234567890" {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                 <FormField
-                  control={form.control}
-                  name="course"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Course Interested In</FormLabel>
-                       <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
-                        <FormControl>
-                          <SelectTrigger>
-                            <SelectValue placeholder="Select a course" />
-                          </SelectTrigger>
-                        </FormControl>
-                        <SelectContent>
-                          {courses.map(course => (
-                            <SelectItem key={course} value={course}>{course}</SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="message"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Message</FormLabel>
-                      <FormControl>
-                        <Textarea placeholder="How can we help you?" {...field} rows={5} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
+                <div className="space-y-2">
+                  <Label htmlFor="name">Name</Label>
+                  <Input id="name" name="name" placeholder="Your Name" />
+                  {state.errors?.name && <p className="text-sm font-medium text-destructive">{state.errors.name[0]}</p>}
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="email">Email</Label>
+                  <Input id="email" name="email" type="email" placeholder="your.email@example.com" />
+                   {state.errors?.email && <p className="text-sm font-medium text-destructive">{state.errors.email[0]}</p>}
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="mobile">Mobile Number</Label>
+                  <Input id="mobile" name="mobile" placeholder="1234567890" />
+                   {state.errors?.mobile && <p className="text-sm font-medium text-destructive">{state.errors.mobile[0]}</p>}
+                </div>
+
+                 <div className="space-y-2">
+                  <Label htmlFor="course">Course Interested In</Label>
+                   <Select name="course">
+                    <SelectTrigger id="course">
+                      <SelectValue placeholder="Select a course" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {courses.map(course => (
+                        <SelectItem key={course} value={course}>{course}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                  {state.errors?.course && <p className="text-sm font-medium text-destructive">{state.errors.course[0]}</p>}
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="message">Message</Label>
+                  <Textarea id="message" name="message" placeholder="How can we help you?" rows={5} />
+                  {state.errors?.message && <p className="text-sm font-medium text-destructive">{state.errors.message[0]}</p>}
+                </div>
                 <SubmitButton />
               </form>
-            </Form>
             </CardContent>
           </Card>
         </div>
