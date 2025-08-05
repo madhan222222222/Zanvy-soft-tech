@@ -2,6 +2,8 @@
 'use server';
 
 import { z } from 'zod';
+import { db } from '@/lib/firebase';
+import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 
 const contactSchema = z.object({
   name: z.string().min(2, { message: 'Name must be at least 2 characters.' }),
@@ -42,38 +44,19 @@ export async function saveContactMessage(
   }
 
   const { name, email, mobile, course, message } = validatedFields.data;
-  const webAppUrl = process.env.APPS_SCRIPT_WEB_APP_URL;
-
-  if (!webAppUrl) {
-    console.error('Google Apps Script Web App URL is not set in environment variables.');
-    return { message: 'Error: Server configuration is incomplete. Please contact support.' };
-  }
 
   try {
-    const response = await fetch(webAppUrl, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        name,
-        email,
-        phone: mobile, // Matching the field in your Apps Script
-        course,
-        message,
-      }),
+    await addDoc(collection(db, "contacts"), {
+      name,
+      email,
+      phone: mobile,
+      course,
+      message,
+      submittedAt: serverTimestamp(),
     });
-
-    const result = await response.json();
-
-    if (result.result !== 'Success') {
-      console.error('Error from Apps Script:', result);
-      throw new Error('The script returned an error.');
-    }
-
     return { message: 'Success! Your message has been sent.' };
   } catch (error) {
-    console.error('Error sending data to Apps Script:', error);
+    console.error('Error adding document: ', error);
     return { message: 'Error: Could not save your message. Please try again later.' };
   }
 }
