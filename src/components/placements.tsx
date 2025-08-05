@@ -22,14 +22,14 @@ const testimonials = [
 ];
 
 const partners = [
-  { name: 'HCL' },
-  { name: 'Wipro' },
-  { name: 'TCS' },
-  { name: 'Uber' },
-  { name: 'Zoho' },
-  { name: 'Sutherland' },
-  { name: 'Happyworks' },
-  { name: 'Siemens' },
+  { name: 'HCL', logo: 'https://placehold.co/150x50.png', dataAiHint: 'HCL logo' },
+  { name: 'Wipro', logo: 'https://placehold.co/150x50.png', dataAiHint: 'Wipro logo' },
+  { name: 'TCS', logo: 'https://placehold.co/150x50.png', dataAiHint: 'TCS logo' },
+  { name: 'Uber', logo: 'https://placehold.co/150x50.png', dataAiHint: 'Uber logo' },
+  { name: 'Zoho', logo: 'https://placehold.co/150x50.png', dataAiHint: 'Zoho logo' },
+  { name: 'Sutherland', logo: 'https://placehold.co/150x50.png', dataAiHint: 'Sutherland logo' },
+  { name: 'Happyworks', logo: 'https://placehold.co/150x50.png', dataAiHint: 'Happyworks logo' },
+  { name: 'Siemens', logo: 'https://placehold.co/150x50.png', dataAiHint: 'Siemens logo' },
 ];
 
 export default function Placements() {
@@ -86,8 +86,9 @@ export default function Placements() {
           <h3 className="mb-8 text-center text-2xl font-bold tracking-tighter">Our Hiring Partners</h3>
           <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-4 lg:gap-x-12">
             {partners.map(p => (
-              <div key={p.name} className="text-xl font-semibold text-muted-foreground transition-colors hover:text-foreground">
-                {p.name}
+              <div key={p.name} className="flex flex-col items-center gap-2 text-xl font-semibold text-muted-foreground transition-colors hover:text-foreground">
+                <Image src={p.logo} alt={`${p.name} logo`} width={140} height={70} data-ai-hint={p.dataAiHint} className="object-contain" />
+                <span>{p.name}</span>
               </div>
             ))}
           </div>
