@@ -1,7 +1,7 @@
 
 import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Award, Building, MessageSquareQuote } from 'lucide-react';
+import { Award, Briefcase, CheckCircle, GraduationCap } from 'lucide-react';
 
 const testimonials = [
   {
@@ -47,9 +47,27 @@ export default function Placements() {
               Launch Your Career with Confidence
             </h2>
             <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-              We offer 100% genuine placement assistance, connecting you with our network of top hiring partners to help you secure your future in IT.
+              We offer 100% genuine placement assistance for everyone—whether you're a fresher, an experienced professional, or returning from a career gap. We connect you with our network of top hiring partners to help you secure your future in IT.
             </p>
           </div>
+        </div>
+
+        <div className="mx-auto mt-12 grid max-w-5xl gap-8 md:grid-cols-3 md:gap-12">
+            <div className="flex flex-col items-center space-y-2 text-center">
+                <GraduationCap className="h-10 w-10 text-primary" />
+                <h3 className="font-bold">Freshers</h3>
+                <p className="text-sm text-muted-foreground">Kickstart your career with our dedicated support for recent graduates.</p>
+            </div>
+             <div className="flex flex-col items-center space-y-2 text-center">
+                <Briefcase className="h-10 w-10 text-primary" />
+                <h3 className="font-bold">Experienced Professionals</h3>
+                <p className="text-sm text-muted-foreground">Level up your career with opportunities that match your expertise.</p>
+            </div>
+             <div className="flex flex-col items-center space-y-2 text-center">
+                <Award className="h-10 w-10 text-primary" />
+                <h3 className="font-bold">Career Gap Returners</h3>
+                <p className="text-sm text-muted-foreground">We help you confidently re-enter the workforce after a break.</p>
+            </div>
         </div>
 
         <div className="mx-auto grid max-w-5xl gap-8 py-12 lg:grid-cols-3 lg:gap-12">
