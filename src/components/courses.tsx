@@ -21,7 +21,7 @@ const courses = [
   {
     title: 'Full-Stack Java Developer',
     instructor: 'Arjun Kumar',
-    image: 'https://placehold.co/600x400.png',
+    image: '/images/java.webp',
     dataAiHint: 'java code editor',
     tags: ['Live', 'Online'],
     syllabus: [
@@ -35,7 +35,7 @@ const courses = [
   {
     title: 'Full-Stack Python Developer',
     instructor: 'Lakshmi Iyer',
-    image: 'https://placehold.co/600x400.png',
+    image: '/images/python.jpg',
     dataAiHint: 'python code screen',
     tags: ['Live', 'Online'],
     syllabus: [
@@ -49,7 +49,7 @@ const courses = [
   {
     title: 'AI & Machine Learning',
     instructor: 'Samuel Green',
-    image: 'https://placehold.co/600x400.png',
+    image: '/images/ai&ml.jpg',
     dataAiHint: 'AI fullstack',
     tags: ['Live', 'Online'],
     syllabus: [
@@ -63,7 +63,7 @@ const courses = [
   {
     title: 'JavaScript Developer',
     instructor: 'Emily White',
-    image: 'https://placehold.co/600x400.png',
+    image: '/images/jss.png',
     dataAiHint: 'JavaScript code',
     tags: ['Live', 'Online'],
     syllabus: [
@@ -77,7 +77,7 @@ const courses = [
   {
     title: 'React Developer',
     instructor: 'Chris Brown',
-    image: 'https://placehold.co/600x400.png',
+    image: '/images/re.png',
     dataAiHint: 'React code component',
     tags: ['Live', 'Online'],
     syllabus: [
@@ -91,7 +91,7 @@ const courses = [
   {
     title: 'SQL Developer',
     instructor: 'Prakash Rao',
-    image: 'https://placehold.co/600x400.png',
+    image: '/images/sql.jpg',
     dataAiHint: 'SQL database query',
     tags: ['Live', 'Online'],
     syllabus: [
