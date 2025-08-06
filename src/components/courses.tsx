@@ -22,7 +22,7 @@ const courses = [
     title: 'Full-Stack Java Developer',
     instructor: 'Arjun Kumar',
     schedule: 'Mon, Wed, Fri | 6-8 PM',
-    image: 'https://placehold.co/600x400.png',
+    image: '',
     dataAiHint: 'java code editor',
     tags: ['Live', 'Online'],
     syllabus: [
