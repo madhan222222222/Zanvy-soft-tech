@@ -1,6 +1,6 @@
 
 import Link from 'next/link';
-import { BrainCircuit } from 'lucide-react';
+import { Brain } from 'lucide-react';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -9,7 +9,7 @@ export default function Footer() {
     <footer className="border-t bg-secondary/50">
       <div className="container flex flex-col items-center justify-between gap-4 py-6 sm:flex-row">
         <div className="flex items-center gap-2">
-          <BrainCircuit className="h-6 w-6 text-primary" />
+          <Brain className="h-6 w-6 text-primary" />
           <span className="font-headline text-lg font-semibold">
             <span className="text-pink-600">ZA</span>
             <span

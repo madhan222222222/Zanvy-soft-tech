@@ -5,7 +5,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
-import { BrainCircuit, Menu } from 'lucide-react';
+import { Brain, Menu } from 'lucide-react';
 
 const navLinks = [
   { href: '#courses', label: 'Courses' },
@@ -30,7 +30,7 @@ export default function Header() {
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 items-center">
         <Link href="#" className="mr-6 flex items-center gap-2">
-          <BrainCircuit className="h-6 w-6 text-primary" />
+          <Brain className="h-6 w-6 text-primary" />
           <Logo />
         </Link>
         <nav className="hidden items-center gap-6 text-sm font-medium md:flex">
@@ -57,7 +57,7 @@ export default function Header() {
             </SheetTrigger>
             <SheetContent side="left">
               <Link href="#" className="mr-6 flex items-center gap-2" onClick={() => setIsSheetOpen(false)}>
-                <BrainCircuit className="h-6 w-6 text-primary" />
+                <Brain className="h-6 w-6 text-primary" />
                 <Logo />
               </Link>
               <div className="mt-6 grid gap-2 py-6">
