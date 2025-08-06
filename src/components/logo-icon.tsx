@@ -12,21 +12,22 @@ export const LogoIcon = () => (
       strokeLinejoin="round"
       className="h-8 w-8 text-primary"
     >
-      <path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v0A2.5 2.5 0 0 1 9.5 7h-3A2.5 2.5 0 0 1 4 4.5v0A2.5 2.5 0 0 1 6.5 2h3Z" />
-      <path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v0A2.5 2.5 0 0 0 14.5 7h3a2.5 2.5 0 0 0 2.5-2.5v0A2.5 2.5 0 0 0 17.5 2h-3Z" />
-      <path d="M4.5 7.5A2.5 2.5 0 0 1 7 10v0a2.5 2.5 0 0 1-2.5 2.5h-1A2.5 2.5 0 0 1 1 10v0A2.5 2.5 0 0 1 3.5 7.5h1Z" />
-      <path d="M19.5 7.5A2.5 2.5 0 0 0 17 10v0a2.5 2.5 0 0 0 2.5 2.5h1a2.5 2.5 0 0 0 2.5-2.5v0a2.5 2.5 0 0 0-2.5-2.5h-1Z" />
-      <path d="M9.5 12.5A2.5 2.5 0 0 1 12 15v0a2.5 2.5 0 0 1-2.5 2.5h-3A2.5 2.5 0 0 1 4 15v0A2.5 2.5 0 0 1 6.5 12.5h3Z" />
-      <path d="M14.5 12.5A2.5 2.5 0 0 0 12 15v0a2.5 2.5 0 0 0 2.5 2.5h3a2.5 2.5 0 0 0 2.5-2.5v0a2.5 2.5 0 0 0-2.5-2.5h-3Z" />
-      <path d="M8 18a2.5 2.5 0 0 1 2.5 2.5v0a2.5 2.5 0 0 1-2.5 2.5h-1A2.5 2.5 0 0 1 4.5 20.5v0A2.5 2.5 0 0 1 7 18h1Z" />
-      <path d="M16 18a2.5 2.5 0 0 0-2.5 2.5v0a2.5 2.5 0 0 0 2.5 2.5h1a2.5 2.5 0 0 0 2.5-2.5v0a2.5 2.5 0 0 0-2.5-2.5h-1Z" />
-      {/* Left Circuit */}
-      <path d="M4 10H2" />
-      <path d="M2 10l2 2" />
-      <path d="M2 10l2 -2" />
-      {/* Right Circuit */}
-      <path d="M20 10H22" />
-      <path d="M22 10l-2 2" />
-      <path d="M22 10l-2 -2" />
+      {/* Human Head Silhouette */}
+      <path d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z" />
+      <path d="M12 14c-3.87 0-7 1.34-7 3v1h14v-1c0-1.66-3.13-3-7-3Z" />
+      
+      {/* AI Brain/Circuit Lines */}
+      <path d="M12 7v-2" />
+      <path d="M9 9.5h-2" />
+      <path d="M15 9.5h2" />
+      <path d="M10.5 12.5l-1.5 1" />
+      <path d="M13.5 12.5l1.5 1" />
+
+      {/* Small circle nodes */}
+      <circle cx="12" cy="4" r="0.5" fill="currentColor" />
+      <circle cx="6" cy="9.5" r="0.5" fill="currentColor" />
+      <circle cx="18" cy="9.5" r="0.5" fill="currentColor" />
+      <circle cx="8" cy="14" r="0.5" fill="currentColor" />
+      <circle cx="16" cy="14" r="0.5" fill="currentColor" />
     </svg>
 );
