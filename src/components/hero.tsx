@@ -10,7 +10,7 @@ export default function Hero() {
         <div className="grid gap-6 lg:grid-cols-[1fr_400px] lg:gap-12 xl:grid-cols-[1fr_600px]">
           <div className="flex flex-col justify-center space-y-4">
             <div className="space-y-2">
-              <h1 className="font-headline text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none">
+              <h1 className="font-body text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none">
                 <span className="text-blue-600">Elevate Your IT Career with Expert-Led</span>{' '}
                 <span className="text-pink-600">Training &amp; Placement!</span>
               </h1>
