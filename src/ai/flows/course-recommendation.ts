@@ -21,7 +21,7 @@ export type CourseRecommendationInput = z.infer<typeof CourseRecommendationInput
 const CourseRecommendationOutputSchema = z.object({
   recommendations: z
     .string()
-    .describe('A list of courses recommended for the user, tailored to their interests and career goals.'),
+    .describe('A list of courses recommended for the user, formatted as a single string. Use markdown for titles and lists.'),
 });
 export type CourseRecommendationOutput = z.infer<typeof CourseRecommendationOutputSchema>;
 
@@ -33,13 +33,17 @@ const prompt = ai.definePrompt({
   name: 'courseRecommendationPrompt',
   input: {schema: CourseRecommendationInputSchema},
   output: {schema: CourseRecommendationOutputSchema},
-  prompt: `You are an AI assistant designed to provide personalized course recommendations for IT training.
+  prompt: `You are an AI assistant for an IT training company called Zanvy Soft Tech. Your goal is to provide personalized course recommendations.
 
-  Based on the user's interests and career goals, suggest the most relevant courses.
+Based on the user's interests and career goals, suggest 2-3 of the most relevant courses from the following list: 'Full-Stack Java Developer', 'Full-Stack Python Developer', 'AI & Machine Learning', 'JavaScript Developer', 'React Developer', 'SQL Developer'.
 
-  Interests and Goals: {{{interests}}}
+User Interests and Goals: {{{interests}}}
 
-  Provide a detailed list of course recommendations that align with the user's stated interests and goals.`,
+Your response should be a single string.
+For each recommendation:
+- Start with the course title as a heading (e.g., '### Full-Stack Python Developer').
+- Follow with a brief paragraph explaining why it's a good fit for the user.
+- Add a short bulleted list of key skills they will learn.`,
 });
 
 const courseRecommendationFlow = ai.defineFlow(
@@ -50,6 +54,9 @@ const courseRecommendationFlow = ai.defineFlow(
   },
   async input => {
     const {output} = await prompt(input);
-    return output!;
+    if (!output) {
+      throw new Error('The AI failed to generate a recommendation. Please try again.');
+    }
+    return output;
   }
 );

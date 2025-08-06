@@ -36,6 +36,7 @@ export async function getCourseRecommendation(prevState: RecommendationState, fo
     return { data: result };
   } catch (error) {
     console.error('AI recommendation error:', error);
-    return { error: 'An unexpected error occurred while generating recommendations. Please try again later.' };
+    const errorMessage = error instanceof Error ? error.message : 'An unexpected error occurred.';
+    return { error: `We're sorry, but we couldn't generate recommendations at this time. ${errorMessage}` };
   }
 }
