@@ -1,3 +1,4 @@
+
 'use server';
 
 /**
@@ -52,12 +53,11 @@ const courseRecommendationFlow = ai.defineFlow(
     inputSchema: CourseRecommendationInputSchema,
     outputSchema: CourseRecommendationOutputSchema,
   },
-  async input => {
-    const {text} = await ai.generate({
-        prompt: prompt.prompt,
-        input: input,
-        model: 'googleai/gemini-1.5-flash-preview',
-    });
-    return { recommendations: text };
+  async (input) => {
+    const { output } = await prompt(input);
+    if (!output) {
+      throw new Error('Failed to generate course recommendations.');
+    }
+    return output;
   }
 );

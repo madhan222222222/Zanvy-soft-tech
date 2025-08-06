@@ -29,14 +29,10 @@ export async function getCourseRecommendation(prevState: RecommendationState, fo
   }
 
   try {
-    const input: CourseRecommendationInput = {
-      interests: validatedFields.data.interests,
-    };
-    const result = await courseRecommendation(input);
+    const result = await courseRecommendation(validatedFields.data);
     return { data: { recommendations: result.recommendations } };
   } catch (error) {
     console.error('AI recommendation error:', error);
-    const errorMessage = error instanceof Error ? error.message : 'An unexpected error occurred.';
     return { error: `We're sorry, but we couldn't generate recommendations at this time. Please try again later.` };
   }
 }
