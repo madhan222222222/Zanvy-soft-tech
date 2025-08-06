@@ -87,7 +87,7 @@ export default function Placements() {
           <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-4 lg:gap-x-12">
             {partners.map(p => (
               <div key={p.name} className="flex flex-col items-center gap-2 text-xl font-semibold text-muted-foreground transition-colors hover:text-foreground">
-                <Image src={p.logo} alt={`${p.name} logo`} width={140} height={70} data-ai-hint={p.dataAiHint} className="object-contain" />
+                <Image src={p.logo} alt={`${p.name} logo`} width={140} height={70} data-ai-hint={p.dataAiHint} className="object-contain rounded-md border bg-card p-2 shadow-sm" />
               </div>
             ))}
           </div>
