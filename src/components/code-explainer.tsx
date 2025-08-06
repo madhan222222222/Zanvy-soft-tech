@@ -51,7 +51,6 @@ export default function CodeExplainer() {
     <section id="code-explainer" className="w-full bg-secondary/50 py-12 md:py-24 lg:py-32">
       <div className="container px-4 md:px-6">
         <div className="mx-auto max-w-2xl text-center">
-            <div className="inline-block rounded-lg bg-muted px-3 py-1 text-sm mb-4">AI-Powered Tool</div>
             <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-5xl">
                 Confused by Code?
             </h2>
