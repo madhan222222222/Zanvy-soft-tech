@@ -11,7 +11,8 @@ export default function Hero() {
           <div className="flex flex-col justify-center space-y-4">
             <div className="space-y-2">
               <h1 className="font-headline text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none">
-                Elevate Your IT Career with Expert-Led Training & Placement!
+                Elevate Your IT Career with Expert-Led{' '}
+                <span className="text-pink-600">Training &amp; Placement!</span>
               </h1>
               <p className="max-w-[600px] text-muted-foreground md:text-xl">
                 Join Zanvy Soft Tech for live online courses, hands-on internships with real-time projects, and guaranteed placement assistance to launch your tech career.
