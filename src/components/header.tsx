@@ -5,7 +5,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
-import { GraduationCap, Menu, Mountain } from 'lucide-react';
+import { GraduationCap, Menu } from 'lucide-react';
 
 const navLinks = [
   { href: '#courses', label: 'Courses' },
@@ -13,6 +13,15 @@ const navLinks = [
   { href: '#placements', label: 'Placements' },
   { href: '#contact', label: 'Contact' },
 ];
+
+const Logo = () => (
+    <span className="font-headline text-lg font-semibold">
+        <span className="text-pink-500">ZA</span>
+        <span className="bg-gradient-to-r from-pink-500 to-blue-600 bg-clip-text text-transparent">N</span>
+        <span className="text-blue-600">VY</span>
+        <span> Soft Tech</span>
+    </span>
+)
 
 export default function Header() {
   const [isSheetOpen, setIsSheetOpen] = useState(false);
@@ -22,7 +31,7 @@ export default function Header() {
       <div className="container flex h-16 items-center">
         <Link href="#" className="mr-6 flex items-center gap-2">
           <GraduationCap className="h-6 w-6 text-primary" />
-          <span className="font-headline text-lg font-semibold">Zanvy Soft Tech</span>
+          <Logo />
         </Link>
         <nav className="hidden items-center gap-6 text-sm font-medium md:flex">
           {navLinks.map((link) => (
@@ -49,7 +58,7 @@ export default function Header() {
             <SheetContent side="left">
               <Link href="#" className="mr-6 flex items-center gap-2" onClick={() => setIsSheetOpen(false)}>
                 <GraduationCap className="h-6 w-6 text-primary" />
-                <span className="font-headline text-lg font-semibold">Zanvy Soft Tech</span>
+                <Logo />
               </Link>
               <div className="mt-6 grid gap-2 py-6">
                 {navLinks.map((link) => (
