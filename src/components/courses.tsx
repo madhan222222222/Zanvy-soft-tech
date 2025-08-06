@@ -53,7 +53,7 @@ const courses = [
     instructor: 'Samuel Green',
     schedule: 'Sat, Sun | 10 AM - 1 PM',
     image: 'https://placehold.co/600x400.png',
-    dataAiHint: 'AI brain',
+    dataAiHint: 'AI fullstack',
     tags: ['Live', 'Online'],
     syllabus: [
       'Python for Data Science',
