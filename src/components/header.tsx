@@ -16,8 +16,8 @@ const navLinks = [
 
 const Logo = () => (
     <span className="font-headline text-lg font-semibold">
-        <span className="text-pink-500">ZA</span>
-        <span className="bg-gradient-to-r from-pink-500 to-blue-600 bg-clip-text text-transparent">N</span>
+        <span className="text-pink-600">ZA</span>
+        <span className="bg-gradient-to-r from-pink-600 to-blue-600 bg-clip-text text-transparent">N</span>
         <span className="text-blue-600">VY</span>
         <span className="text-blue-600"> Soft Tech</span>
     </span>

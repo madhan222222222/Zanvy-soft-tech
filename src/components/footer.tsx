@@ -1,3 +1,4 @@
+
 import Link from 'next/link';
 import { GraduationCap } from 'lucide-react';
 
@@ -10,9 +11,9 @@ export default function Footer() {
         <div className="flex items-center gap-2">
           <GraduationCap className="h-6 w-6 text-primary" />
           <span className="font-headline text-lg font-semibold">
-            <span className="text-pink-500">ZA</span>
+            <span className="text-pink-600">ZA</span>
             <span
-              className="bg-gradient-to-r from-pink-500 to-blue-600 bg-clip-text text-transparent"
+              className="bg-gradient-to-r from-pink-600 to-blue-600 bg-clip-text text-transparent"
             >
               N
             </span>
