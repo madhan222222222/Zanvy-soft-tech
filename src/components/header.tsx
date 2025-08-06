@@ -19,7 +19,7 @@ const Logo = () => (
         <span className="text-pink-500">ZA</span>
         <span className="bg-gradient-to-r from-pink-500 to-blue-600 bg-clip-text text-transparent">N</span>
         <span className="text-blue-600">VY</span>
-        <span> Soft Tech</span>
+        <span className="text-blue-600"> Soft Tech</span>
     </span>
 )
 

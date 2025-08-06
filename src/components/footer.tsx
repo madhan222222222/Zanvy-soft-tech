@@ -17,7 +17,7 @@ export default function Footer() {
               N
             </span>
             <span className="text-blue-600">VY</span>
-            <span> Soft Tech</span>
+            <span className="text-blue-600"> Soft Tech</span>
           </span>
         </div>
         <p className="text-sm text-muted-foreground">
