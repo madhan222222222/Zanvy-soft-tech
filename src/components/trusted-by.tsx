@@ -14,7 +14,6 @@ const techLogos = [
 const accreditationLogos = [
     { name: 'Udyam', logo: 'https://placehold.co/140x70.png', dataAiHint: 'Udyam logo' },
     { name: 'MSME', logo: 'https://placehold.co/140x70.png', dataAiHint: 'MSME logo' },
-    { name: 'NCS', logo: 'https://placehold.co/140x70.png', dataAiHint: 'NCS logo' },
 ]
 
 export default function TrustedBy() {
