@@ -104,9 +104,10 @@ export default function Recommendations() {
                     </CardDescription>
                 </CardHeader>
               <CardContent>
-                <div className="prose prose-sm max-w-none text-card-foreground whitespace-pre-wrap">
-                    {state.data.recommendations}
-                </div>
+                <div
+                  className="prose prose-sm max-w-none text-card-foreground"
+                  dangerouslySetInnerHTML={{ __html: state.data.recommendations.replace(/### (.*)/g, '<h3>$1</h3>').replace(/\* (.*)/g, '<li>$1</li>').replace(/(\r\n|\n|\r)/gm, "<br>")  }}
+                />
               </CardContent>
             </Card>
           )}
