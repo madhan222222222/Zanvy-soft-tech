@@ -7,7 +7,7 @@ export default function Footer() {
 
   return (
     <footer className="border-t bg-secondary/50">
-      <div className="container flex flex-col items-center justify-between gap-4 py-6 sm:flex-row">
+      <div className="container flex flex-col items-center justify-between gap-4 py-10 sm:flex-row">
         <div className="flex items-center gap-2">
             <LogoIcon />
           <span className="font-headline text-lg font-semibold">
@@ -21,9 +21,17 @@ export default function Footer() {
             <span className="text-blue-600"> Soft Tech</span>
           </span>
         </div>
-        <p className="text-sm text-muted-foreground">
-          © {currentYear} Zanvy Soft Tech. All rights reserved.
-        </p>
+        <div className="text-center">
+            <p className="font-semibold text-lg">
+                <span className="text-pink-600">Zanvy</span>
+                <span className="text-blue-600"> Soft</span>
+                <span className="text-pink-600"> Tech</span>
+                <span className="text-muted-foreground"> Private Limited</span>
+            </p>
+             <p className="text-sm text-muted-foreground mt-1">
+                © {currentYear} Zanvy Soft Tech. All rights reserved.
+            </p>
+        </div>
         <div />
       </div>
     </footer>
