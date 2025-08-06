@@ -5,7 +5,8 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
-import { Atom, Brain, Menu } from 'lucide-react';
+import { Menu } from 'lucide-react';
+import { LogoIcon } from './logo-icon';
 
 const navLinks = [
   { href: '#courses', label: 'Courses' },
@@ -21,13 +22,6 @@ const Logo = () => (
         <span className="text-blue-600">VY</span>
         <span className="text-blue-600"> Soft Tech</span>
     </span>
-)
-
-const LogoIcon = () => (
-    <div className="relative h-8 w-8 text-primary">
-        <Atom className="absolute animate-spin [animation-duration:10s]" />
-        <Brain className="absolute" />
-    </div>
 )
 
 export default function Header() {

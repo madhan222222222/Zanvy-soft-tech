@@ -1,13 +1,6 @@
 
 import Link from 'next/link';
-import { Atom, Brain } from 'lucide-react';
-
-const LogoIcon = () => (
-    <div className="relative h-8 w-8 text-primary">
-        <Atom className="absolute animate-spin [animation-duration:10s]" />
-        <Brain className="absolute" />
-    </div>
-)
+import { LogoIcon } from './logo-icon';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
