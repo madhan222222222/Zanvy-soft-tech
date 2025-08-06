@@ -11,7 +11,7 @@ export default function Hero() {
           <div className="flex flex-col justify-center space-y-4">
             <div className="space-y-2">
               <h1 className="font-headline text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none">
-                Elevate Your IT Career with Expert-Led Training
+                Elevate Your IT Career with Expert-Led Training & Placement!
               </h1>
               <p className="max-w-[600px] text-muted-foreground md:text-xl">
                 Join Zanvy Soft Tech for live online courses, hands-on internships with real-time projects, and guaranteed placement assistance to launch your tech career.
@@ -27,7 +27,7 @@ export default function Hero() {
             </div>
           </div>
           <Image
-            src="/images/main.avif"
+            src="https://placehold.co/600x400.png"
             width="600"
             height="400"
             alt="Hero"
