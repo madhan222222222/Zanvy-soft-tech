@@ -3,10 +3,9 @@
 
 import { useActionState, useEffect } from 'react';
 import { useFormStatus } from 'react-dom';
-import { getCourseRecommendation } from '@/app/actions';
+import { getCareerAdvice } from '@/app/career-actions';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Loader2, Sparkles, Wand2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
@@ -30,15 +29,15 @@ function SubmitButton() {
       ) : (
         <>
           <Wand2 className="mr-2 h-5 w-5" />
-          Generate My Path
+          Get Advice
         </>
       )}
     </Button>
   );
 }
 
-export default function Recommendations() {
-  const [state, formAction] = useActionState(getCourseRecommendation, initialState);
+export default function CareerAdvisor() {
+  const [state, formAction] = useActionState(getCareerAdvice, initialState);
   const { toast } = useToast();
 
   useEffect(() => {
@@ -56,13 +55,13 @@ export default function Recommendations() {
       <div className="container grid items-center justify-center gap-4 px-4 text-center md:px-6">
         <div className="space-y-3">
            <div className="inline-block rounded-lg bg-muted px-3 py-1 text-sm">
-            AI Assistant
+            AI Career Advisor
           </div>
           <h2 className="font-headline text-3xl font-bold tracking-tighter md:text-4xl/tight">
-            Let Our AI Guide You
+            Let Our AI Guide Your Next Step
           </h2>
           <p className="mx-auto max-w-[600px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-            Tell our AI about your passions and ambitions, and get a custom-made course plan in seconds.
+            Describe your career goal, and our AI will provide you with a piece of advice and a motivational quote to inspire you.
           </p>
         </div>
         <div className="mx-auto w-full max-w-2xl">
@@ -71,19 +70,19 @@ export default function Recommendations() {
                 <CardContent className="p-6">
                   <form action={formAction} className="space-y-4">
                     <div className="grid w-full gap-2 text-left">
-                      <Label htmlFor="interests">Your Interests & Career Goals</Label>
+                      <Label htmlFor="goal">Your Career Goal</Label>
                       <div className="relative">
                          <Wand2 className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
                         <Textarea
-                          id="interests"
-                          name="interests"
-                          placeholder="e.g., 'I want to build web apps and learn about cloud computing.'"
+                          id="goal"
+                          name="goal"
+                          placeholder="e.g., 'I want to become a senior software engineer in the next 5 years.'"
                           rows={4}
                           className="pl-10"
                         />
                       </div>
-                      {typeof state.error !== 'string' && state.error?.interests && (
-                        <p className="text-sm font-medium text-destructive">{state.error.interests[0]}</p>
+                      {typeof state.error !== 'string' && state.error?.goal && (
+                        <p className="text-sm font-medium text-destructive">{state.error.goal[0]}</p>
                       )}
                     </div>
                     <SubmitButton />
@@ -97,17 +96,20 @@ export default function Recommendations() {
                 <CardHeader>
                     <CardTitle className="flex items-center gap-2">
                         <Sparkles className="h-6 w-6 text-primary"/>
-                        Your Personalized Recommendations
+                        Your Personalized Advice
                     </CardTitle>
-                    <CardDescription>
-                        Based on your input, here are some courses we think you'll love.
-                    </CardDescription>
                 </CardHeader>
-              <CardContent>
-                <div
-                  className="prose prose-sm max-w-none text-card-foreground"
-                  dangerouslySetInnerHTML={{ __html: state.data.recommendations.replace(/### (.*)/g, '<h3>$1</h3>').replace(/\* (.*)/g, '<li>$1</li>').replace(/(\r\n|\n|\r)/gm, "<br>")  }}
-                />
+              <CardContent className="space-y-4">
+                 <div>
+                    <h3 className="font-semibold text-lg mb-2">Advice:</h3>
+                    <p className="text-muted-foreground">{state.data.advice}</p>
+                </div>
+                <div>
+                    <h3 className="font-semibold text-lg mb-2">Quote:</h3>
+                    <blockquote className="border-l-4 border-primary pl-4 italic text-muted-foreground">
+                       "{state.data.quote}"
+                    </blockquote>
+                </div>
               </CardContent>
             </Card>
           )}

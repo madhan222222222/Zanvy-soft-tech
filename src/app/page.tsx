@@ -3,7 +3,7 @@ import Hero from '@/components/hero';
 import Courses from '@/components/courses';
 import Internships from '@/components/internships';
 import Placements from '@/components/placements';
-import Recommendations from '@/components/recommendations';
+import CareerAdvisor from '@/components/career-advisor';
 import Contact from '@/components/contact';
 import Footer from '@/components/footer';
 import TrustedBy from '@/components/trusted-by';
@@ -18,7 +18,7 @@ export default function Home() {
         <Courses />
         <Internships />
         <Placements />
-        <Recommendations />
+        <CareerAdvisor />
         <Contact />
       </main>
       <Footer />
