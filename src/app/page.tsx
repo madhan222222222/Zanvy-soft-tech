@@ -6,7 +6,6 @@ import Placements from '@/components/placements';
 import Contact from '@/components/contact';
 import Footer from '@/components/footer';
 import TrustedBy from '@/components/trusted-by';
-import CodeExplainer from '@/components/code-explainer';
 
 export default function Home() {
   return (
@@ -17,7 +16,6 @@ export default function Home() {
         <TrustedBy />
         <Courses />
         <Internships />
-        <CodeExplainer />
         <Placements />
         <Contact />
       </main>
