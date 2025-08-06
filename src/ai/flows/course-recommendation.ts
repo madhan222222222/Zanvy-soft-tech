@@ -53,10 +53,11 @@ const courseRecommendationFlow = ai.defineFlow(
     outputSchema: CourseRecommendationOutputSchema,
   },
   async input => {
-    const {output} = await prompt(input);
-    if (!output) {
-      throw new Error('The AI failed to generate a recommendation. Please try again.');
-    }
-    return output;
+    const {text} = await ai.generate({
+        prompt: prompt.prompt,
+        input: input,
+        model: 'googleai/gemini-1.5-flash-preview',
+    });
+    return { recommendations: text };
   }
 );
