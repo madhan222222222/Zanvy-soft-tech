@@ -37,7 +37,7 @@ const courses = [
     title: 'Full-Stack Python Developer',
     instructor: 'Lakshmi Iyer',
     schedule: 'Tue, Thu | 7-9 PM',
-    image: 'https://placehold.co/600x400.png',
+    image: '',
     dataAiHint: 'python code screen',
     tags: ['Live', 'Online'],
     syllabus: [
