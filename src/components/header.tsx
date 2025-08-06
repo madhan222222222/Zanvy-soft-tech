@@ -46,9 +46,6 @@ export default function Header() {
           ))}
         </nav>
         <div className="ml-auto flex items-center gap-4">
-          <Button asChild className="hidden md:flex">
-            <Link href="#recommendations">Get Recommendation</Link>
-          </Button>
           <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
             <SheetTrigger asChild>
               <Button variant="outline" size="icon" className="md:hidden">
@@ -72,9 +69,6 @@ export default function Header() {
                     {link.label}
                   </Link>
                 ))}
-                <Button asChild className="mt-4">
-                  <Link href="#recommendations" onClick={() => setIsSheetOpen(false)}>Get Recommendation</Link>
-                </Button>
               </div>
             </SheetContent>
           </Sheet>
