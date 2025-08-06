@@ -72,7 +72,7 @@ export default function Contact() {
               Have questions about our courses, internships, or placement process? We'd love to hear from you.
             </p>
             <div className="space-y-2 text-lg">
-                <p><strong>Email:</strong> info@skillselevate.com</p>
+                <p><strong>Email:</strong> info@zanvysofttech.com</p>
                 <p><strong>Phone:</strong> +1 (234) 567-890</p>
             </div>
           </div>

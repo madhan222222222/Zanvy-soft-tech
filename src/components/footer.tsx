@@ -9,10 +9,10 @@ export default function Footer() {
       <div className="container flex flex-col items-center justify-between gap-4 py-6 sm:flex-row">
         <div className="flex items-center gap-2">
           <GraduationCap className="h-6 w-6 text-primary" />
-          <span className="font-headline text-lg font-semibold">SkillsElevate</span>
+          <span className="font-headline text-lg font-semibold">Zanvy Soft Tech</span>
         </div>
         <p className="text-sm text-muted-foreground">
-          © {currentYear} SkillsElevate. All rights reserved.
+          © {currentYear} Zanvy Soft Tech. All rights reserved.
         </p>
         <div />
       </div>

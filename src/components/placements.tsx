@@ -7,7 +7,7 @@ const testimonials = [
   {
     name: 'Mugesh',
     role: 'Frontend Developer @ TechCorp',
-    quote: "SkillsElevate's placement team was phenomenal. The mock interviews were tough but incredibly helpful. They helped me polish my resume and prepared me for every possible question, which landed me my dream job!",
+    quote: "Zanvy Soft Tech's placement team was phenomenal. The mock interviews were tough but incredibly helpful. They helped me polish my resume and prepared me for every possible question, which landed me my dream job!",
   },
   {
     name: 'Kiran',
@@ -17,7 +17,7 @@ const testimonials = [
   {
     name: 'Ragu',
     role: 'AI & ML Developer @ CloudNine',
-    quote: 'From learning to certification and finally to getting a job, SkillsElevate supported me at every step. 100% genuine assistance as promised.',
+    quote: 'From learning to certification and finally to getting a job, Zanvy Soft Tech supported me at every step. 100% genuine assistance as promised.',
   },
 ];
 

@@ -14,7 +14,7 @@ export default function Hero() {
                 Elevate Your IT Career with Expert-Led Training
               </h1>
               <p className="max-w-[600px] text-muted-foreground md:text-xl">
-                Join SkillsElevate for live online courses, hands-on internships with real-time projects, and guaranteed placement assistance to launch your tech career.
+                Join Zanvy Soft Tech for live online courses, hands-on internships with real-time projects, and guaranteed placement assistance to launch your tech career.
               </p>
             </div>
             <div className="flex flex-col gap-2 min-[400px]:flex-row">

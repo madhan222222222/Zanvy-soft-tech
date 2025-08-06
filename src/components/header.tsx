@@ -22,7 +22,7 @@ export default function Header() {
       <div className="container flex h-16 items-center">
         <Link href="#" className="mr-6 flex items-center gap-2">
           <GraduationCap className="h-6 w-6 text-primary" />
-          <span className="font-headline text-lg font-semibold">SkillsElevate</span>
+          <span className="font-headline text-lg font-semibold">Zanvy Soft Tech</span>
         </Link>
         <nav className="hidden items-center gap-6 text-sm font-medium md:flex">
           {navLinks.map((link) => (
@@ -49,7 +49,7 @@ export default function Header() {
             <SheetContent side="left">
               <Link href="#" className="mr-6 flex items-center gap-2" onClick={() => setIsSheetOpen(false)}>
                 <GraduationCap className="h-6 w-6 text-primary" />
-                <span className="font-headline text-lg font-semibold">SkillsElevate</span>
+                <span className="font-headline text-lg font-semibold">Zanvy Soft Tech</span>
               </Link>
               <div className="mt-6 grid gap-2 py-6">
                 {navLinks.map((link) => (
