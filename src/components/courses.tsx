@@ -21,7 +21,6 @@ const courses = [
   {
     title: 'Full-Stack Java Developer',
     instructor: 'Arjun Kumar',
-    schedule: 'Mon, Wed, Fri | 6-8 PM',
     image: 'https://placehold.co/600x400.png',
     dataAiHint: 'java code editor',
     tags: ['Live', 'Online'],
@@ -36,7 +35,6 @@ const courses = [
   {
     title: 'Full-Stack Python Developer',
     instructor: 'Lakshmi Iyer',
-    schedule: 'Tue, Thu | 7-9 PM',
     image: 'https://placehold.co/600x400.png',
     dataAiHint: 'python code screen',
     tags: ['Live', 'Online'],
@@ -51,7 +49,6 @@ const courses = [
   {
     title: 'AI & Machine Learning',
     instructor: 'Samuel Green',
-    schedule: 'Sat, Sun | 10 AM - 1 PM',
     image: 'https://placehold.co/600x400.png',
     dataAiHint: 'AI fullstack',
     tags: ['Live', 'Online'],
@@ -66,7 +63,6 @@ const courses = [
   {
     title: 'JavaScript Developer',
     instructor: 'Emily White',
-    schedule: 'Mon, Wed | 7-9 PM',
     image: 'https://placehold.co/600x400.png',
     dataAiHint: 'JavaScript code',
     tags: ['Live', 'Online'],
@@ -81,7 +77,6 @@ const courses = [
   {
     title: 'React Developer',
     instructor: 'Chris Brown',
-    schedule: 'Tue, Thu | 6-8 PM',
     image: 'https://placehold.co/600x400.png',
     dataAiHint: 'React code component',
     tags: ['Live', 'Online'],
@@ -96,7 +91,6 @@ const courses = [
   {
     title: 'SQL Developer',
     instructor: 'Prakash Rao',
-    schedule: 'Fri | 10 AM - 1 PM',
     image: 'https://placehold.co/600x400.png',
     dataAiHint: 'SQL database query',
     tags: ['Live', 'Online'],
@@ -164,12 +158,6 @@ export default function Courses() {
                   </AccordionItem>
                 </Accordion>
               </CardContent>
-              <CardFooter className="mt-auto border-t px-6 py-4">
-                <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <CalendarDays className="h-4 w-4" />
-                  <span>{course.schedule}</span>
-                </div>
-              </CardFooter>
             </Card>
           ))}
         </div>

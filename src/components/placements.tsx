@@ -22,14 +22,14 @@ const testimonials = [
 ];
 
 const partners = [
-  { name: 'HCL', logo: 'https://placehold.co/140x70.png', dataAiHint: 'HCL logo' },
-  { name: 'Wipro', logo: 'https://placehold.co/140x70.png', dataAiHint: 'Wipro logo' },
-  { name: 'TCS', logo: 'https://placehold.co/140x70.png', dataAiHint: 'TCS logo' },
-  { name: 'Uber', logo: 'https://placehold.co/140x70.png', dataAiHint: 'Uber logo' },
-  { name: 'Zoho', logo: 'https://placehold.co/140x70.png', dataAiHint: 'Zoho logo' },
-  { name: 'Sutherland', logo: 'https://placehold.co/140x70.png', dataAiHint: 'Sutherland logo' },
-  { name: 'Infosys', logo: 'https://placehold.co/140x70.png', dataAiHint: 'Infosys logo' },
-  { name: 'Siemens', logo: 'https://placehold.co/140x70.png', dataAiHint: 'Siemens logo' },
+  { name: 'HCL', logo: '/images/hcl.png', dataAiHint: 'HCL logo' },
+  { name: 'Wipro', logo: '/images/wib.png', dataAiHint: 'Wipro logo' },
+  { name: 'TCS', logo: '/images/tcs.jpg', dataAiHint: 'TCS logo' },
+  { name: 'Cognizant', logo: '/images/cog.jpg', dataAiHint: 'Cognizant logo' },
+  { name: 'Zoho', logo: '/images/zoho.png', dataAiHint: 'Zoho logo' },
+  { name: 'Sutherland', logo: '/images/suth.png', dataAiHint: 'Sutherland logo' },
+  { name: 'Infosys', logo: '/images/info.jpg', dataAiHint: 'Infosys logo' },
+  { name: 'Photon', logo: '/images/ph.png', dataAiHint: 'Photon logo' },
 ];
 
 export default function Placements() {

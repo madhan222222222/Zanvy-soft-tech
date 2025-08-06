@@ -2,13 +2,13 @@
 import Image from "next/image";
 
 const logos = [
-    { name: 'Java', logo: 'https://placehold.co/140x70.png', dataAiHint: 'Java logo' },
-    { name: 'Python', logo: 'https://placehold.co/140x70.png', dataAiHint: 'Python logo' },
-    { name: 'JavaScript', logo: 'https://placehold.co/140x70.png', dataAiHint: 'JavaScript logo' },
-    { name: 'React', logo: 'https://placehold.co/140x70.png', dataAiHint: 'React logo' },
-    { name: 'SQL', logo: 'https://placehold.co/140x70.png', dataAiHint: 'SQL logo' },
-    { name: 'AI', logo: 'https://placehold.co/140x70.png', dataAiHint: 'AI logo' },
-    { name: 'Angular', logo: 'https://placehold.co/140x70.png', dataAiHint: 'Angular logo' },
+    { name: 'Java', logo: '/images/j.png', dataAiHint: 'Java logo' },
+    { name: 'Python', logo: '/images/p.jpg', dataAiHint: 'Python logo' },
+    { name: 'JavaScript', logo: '/images/madan.webp', dataAiHint: 'JavaScript logo' },
+    { name: 'React', logo: '/images/re.png', dataAiHint: 'React logo' },
+    { name: 'SQL', logo: '/images/mg.jpg', dataAiHint: 'SQL logo' },
+    { name: 'AI', logo: '/images/jss.png', dataAiHint: 'AI logo' },
+    { name: 'Angular', logo: '/images/an.png', dataAiHint: 'Angular logo' },
 ];
 
 export default function TrustedBy() {
