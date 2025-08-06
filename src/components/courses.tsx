@@ -63,7 +63,7 @@ const courses = [
   {
     title: 'JavaScript Developer',
     instructor: 'Emily White',
-    image: '/images/jss.png',
+    image: '/images/javascript.png',
     dataAiHint: 'JavaScript code',
     tags: ['Live', 'Online'],
     syllabus: [
@@ -77,7 +77,7 @@ const courses = [
   {
     title: 'React Developer',
     instructor: 'Chris Brown',
-    image: '/images/re.png',
+    image: '/images/react1.jfif',
     dataAiHint: 'React code component',
     tags: ['Live', 'Online'],
     syllabus: [
