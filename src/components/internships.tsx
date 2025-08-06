@@ -17,7 +17,7 @@ const internships = [
     description: 'Develop a full-featured e-commerce web application from scratch, including product catalog, shopping cart, and payment gateway integration.',
     skills: ['React', 'Node.js', 'MongoDB', 'Stripe API', 'Agile'],
     duration: '3 Months',
-    image: 'https://placehold.co/600x400.png',
+    image: '/images/ecommerce.png',
     dataAiHint: 'ecommerce website project',
   },
   {
@@ -25,7 +25,7 @@ const internships = [
     description: 'Build and train a machine learning model to provide personalized recommendations for a content delivery platform.',
     skills: ['Python', 'Pandas', 'Scikit-learn', 'Flask', 'REST APIs'],
     duration: '4 Months',
-    image: 'https://placehold.co/600x400.png',
+    image: '/images/recommendation-engine.png',
     dataAiHint: 'machine learning algorithm',
   },
   {
@@ -33,7 +33,7 @@ const internships = [
     description: 'Design and deploy a scalable, resilient application using a microservices architecture on the AWS cloud platform.',
     skills: ['Docker', 'Kubernetes', 'AWS Lambda', 'API Gateway', 'CI/CD'],
     duration: '3 Months',
-    image: 'https://placehold.co/600x400.png',
+    image: '/images/cloud-native.png',
     dataAiHint: 'cloud infrastructure diagram',
   },
 ];

@@ -1,13 +1,13 @@
 import Image from "next/image";
 
 const logos = [
-    { name: 'Java', logo: 'https://placehold.co/150x50.png', dataAiHint: 'Java logo' },
-    { name: 'Python', logo: 'https://placehold.co/150x50.png', dataAiHint: 'Python logo' },
-    { name: 'JavaScript', logo: 'https://placehold.co/150x50.png', dataAiHint: 'JavaScript logo' },
-    { name: 'React', logo: 'https://placehold.co/150x50.png', dataAiHint: 'React logo' },
-    { name: 'SQL', logo: 'https://placehold.co/150x50.png', dataAiHint: 'SQL logo' },
-    { name: 'AI', logo: 'https://placehold.co/150x50.png', dataAiHint: 'AI logo' },
-    { name: 'Angular', logo: 'https://placehold.co/150x50.png', dataAiHint: 'Angular logo' },
+    { name: 'Java', logo: '/images/java-logo.png', dataAiHint: 'Java logo' },
+    { name: 'Python', logo: '/images/python-logo.png', dataAiHint: 'Python logo' },
+    { name: 'JavaScript', logo: '/images/javascript-logo.png', dataAiHint: 'JavaScript logo' },
+    { name: 'React', logo: '/images/react-logo.png', dataAiHint: 'React logo' },
+    { name: 'SQL', logo: '/images/sql-logo.png', dataAiHint: 'SQL logo' },
+    { name: 'AI', logo: '/images/ai-logo.png', dataAiHint: 'AI logo' },
+    { name: 'Angular', logo: '/images/angular-logo.png', dataAiHint: 'Angular logo' },
 ];
 
 export default function TrustedBy() {
