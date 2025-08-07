@@ -64,5 +64,4 @@ export async function saveContactMessage(
         message: `Error: Could not save your message. Please check server logs for details. Details: ${errorMessage}`,
         isSuccess: false,
     };
-  }
-}
+  
