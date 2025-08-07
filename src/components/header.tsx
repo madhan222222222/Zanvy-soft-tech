@@ -12,7 +12,6 @@ const navLinks = [
   { href: '#courses', label: 'Courses' },
   { href: '#internships', label: 'Internships' },
   { href: '#placements', label: 'Placements' },
-  { href: '#contact', label: 'Contact' },
 ];
 
 const Logo = () => (
