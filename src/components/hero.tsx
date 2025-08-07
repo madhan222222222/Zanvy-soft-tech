@@ -20,15 +20,15 @@ export default function Hero() {
             </div>
             <div className="flex flex-col gap-2 min-[400px]:flex-row">
               <Button asChild size="lg">
-                <Link href="#courses">Explore Courses</Link>
+                <Link href="https://forms.gle/YvRxatgVsWdZAK7K9" target="_blank">Apply Now</Link>
               </Button>
               <Button asChild variant="outline" size="lg">
-                <Link href="#contact">Contact Us</Link>
+                <Link href="#courses">Explore Courses</Link>
               </Button>
             </div>
           </div>
           <Image
-            src="/images/main.avif"
+            src="https://placehold.co/600x400.png"
             width="600"
             height="400"
             alt="Hero"

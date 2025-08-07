@@ -46,6 +46,9 @@ export default function Header() {
           ))}
         </nav>
         <div className="ml-auto flex items-center gap-4">
+           <Button asChild className="hidden md:flex">
+                <Link href="https://forms.gle/YvRxatgVsWdZAK7K9" target="_blank">Apply Now</Link>
+            </Button>
           <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
             <SheetTrigger asChild>
               <Button variant="outline" size="icon" className="md:hidden">
@@ -69,6 +72,9 @@ export default function Header() {
                     {link.label}
                   </Link>
                 ))}
+                 <Button asChild>
+                    <Link href="https://forms.gle/YvRxatgVsWdZAK7K9" target="_blank">Apply Now</Link>
+                </Button>
               </div>
             </SheetContent>
           </Sheet>
