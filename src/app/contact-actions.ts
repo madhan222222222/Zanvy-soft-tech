@@ -2,8 +2,8 @@
 'use server';
 
 import { z } from 'zod';
-import { db } from '@/lib/firebase';
-import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
+import { adminDb } from '@/lib/firebase-admin';
+import { Timestamp } from 'firebase-admin/firestore';
 
 const contactSchema = z.object({
   name: z.string().min(2, { message: 'Name must be at least 2 characters.' }),
@@ -22,6 +22,7 @@ type ContactState = {
     course?: string[];
     message?: string[];
   } | null;
+  isSuccess?: boolean;
 };
 
 export async function saveContactMessage(
@@ -40,27 +41,28 @@ export async function saveContactMessage(
     return {
       message: 'Error: Please check the form fields.',
       errors: validatedFields.error.flatten().fieldErrors,
+      isSuccess: false,
     };
   }
 
   const { name, email, mobile, course, message } = validatedFields.data;
 
   try {
-    await addDoc(collection(db, "contacts"), {
+    await adminDb.collection("contacts").add({
       name,
       email,
       phone: mobile,
       course,
       message,
-      submittedAt: serverTimestamp(),
+      submittedAt: Timestamp.now(),
     });
-    return { message: 'Success! Your message has been sent.' };
+    return { message: 'Success! Your message has been sent.', isSuccess: true };
   } catch (error) {
     console.error('Error adding document to Firestore: ', error);
-    // Provide a more specific error message to help with debugging.
     const errorMessage = error instanceof Error ? error.message : 'An unknown error occurred.';
     return { 
-        message: `Error: Could not save your message. Please check Firestore rules or configuration. Details: ${errorMessage}` 
+        message: `Error: Could not save your message. Please check server logs for details. Details: ${errorMessage}`,
+        isSuccess: false,
     };
   }
 }

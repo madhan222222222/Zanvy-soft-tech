@@ -26,6 +26,7 @@ const courses = [
 const initialState = {
   message: '',
   errors: null,
+  isSuccess: false,
 };
 
 function SubmitButton() {
@@ -45,18 +46,20 @@ export default function Contact() {
   const formRef = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
-    if (state.message.startsWith('Success')) {
-      toast({
-        title: 'Message Sent!',
-        description: "We've received your message and will get back to you shortly.",
-      });
-      formRef.current?.reset();
-    } else if (state.message.startsWith('Error') && !state.errors) {
+    if (state.message) {
+       if (state.isSuccess) {
         toast({
-          variant: 'destructive',
-          title: 'An error occurred',
-          description: state.message,
+          title: 'Message Sent!',
+          description: "We've received your message and will get back to you shortly.",
         });
+        formRef.current?.reset();
+      } else if (!state.errors) {
+          toast({
+            variant: 'destructive',
+            title: 'An error occurred',
+            description: state.message,
+          });
+      }
     }
   }, [state, toast]);
 
