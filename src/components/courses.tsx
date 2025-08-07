@@ -77,7 +77,7 @@ const courses = [
   {
     title: 'React Developer',
     instructor: 'Chris Brown',
-    image: '/images/react1.jfif',
+    image: '/images/react.png',
     dataAiHint: 'React code component',
     tags: ['Live', 'Online'],
     syllabus: [
