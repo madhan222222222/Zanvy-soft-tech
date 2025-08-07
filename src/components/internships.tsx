@@ -17,7 +17,7 @@ const internships = [
     description: 'Develop a full-featured e-commerce web application from scratch, including product catalog, shopping cart, and payment gateway integration.',
     skills: ['React', 'Node.js', 'MongoDB', 'Stripe API', 'Agile'],
     duration: '3 Months',
-    image: '/images/ecom.jpg',
+    image: 'ecom.jpg',
     dataAiHint: 'ecommerce website project',
   },
   {
@@ -25,7 +25,7 @@ const internships = [
     description: 'Build and train a machine learning model to provide personalized recommendations for a content delivery platform.',
     skills: ['Python', 'Pandas', 'Scikit-learn', 'Flask', 'REST APIs'],
     duration: '4 Months',
-    image: '/images/ai.webp',
+    image: 'ai.webp',
     dataAiHint: 'machine learning algorithm',
   },
   {
@@ -33,7 +33,7 @@ const internships = [
     description: 'Design and deploy a scalable, resilient application using a microservices architecture on the AWS cloud platform.',
     skills: ['Docker', 'Kubernetes', 'AWS Lambda', 'API Gateway', 'CI/CD'],
     duration: '3 Months',
-    image: '/images/cloud.jpg',
+    image: 'cloud.jpg',
     dataAiHint: 'cloud infrastructure diagram',
   },
 ];
@@ -58,7 +58,7 @@ export default function Internships() {
             <Card key={internship.title} className="flex flex-col">
               <CardHeader className="pb-4">
                  <Image
-                  src={internship.image}
+                  src={`/${internship.image}`}
                   width="600"
                   height="400"
                   alt={internship.title}

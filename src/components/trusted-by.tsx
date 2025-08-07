@@ -2,18 +2,18 @@
 import Image from "next/image";
 
 const techLogos = [
-    { name: 'Java', logo: '/images/j.png', dataAiHint: 'Java logo' },
-    { name: 'Python', logo: '/images/p.jpg', dataAiHint: 'Python logo' },
-    { name: 'JavaScript', logo: '/images/jss.png', dataAiHint: 'JavaScript logo' },
-    { name: 'React', logo: '/images/re.png', dataAiHint: 'React logo' },
-    { name: 'SQL', logo: '/images/mg.jpg', dataAiHint: 'SQL logo' },
-    { name: 'AI', logo: '/images/madan.webp', dataAiHint: 'AI logo' },
-    { name: 'Angular', logo: '/images/an.png', dataAiHint: 'Angular logo' },
+    { name: 'Java', logo: 'j.png', dataAiHint: 'Java logo' },
+    { name: 'Python', logo: 'p.jpg', dataAiHint: 'Python logo' },
+    { name: 'JavaScript', logo: 'jss.png', dataAiHint: 'JavaScript logo' },
+    { name: 'React', logo: 're.png', dataAiHint: 'React logo' },
+    { name: 'SQL', logo: 'mg.jpg', dataAiHint: 'SQL logo' },
+    { name: 'AI', logo: 'madan.webp', dataAiHint: 'AI logo' },
+    { name: 'Angular', logo: 'an.png', dataAiHint: 'Angular logo' },
 ];
 
 const accreditationLogos = [
-    { name: 'Udyam', logo: '/images/msme.jpg', dataAiHint: 'Udyam logo' },
-    { name: 'MSME', logo: '/images/ncs.jpg', dataAiHint: 'MSME logo' },
+    { name: 'Udyam', logo: 'msme.jpg', dataAiHint: 'Udyam logo' },
+    { name: 'MSME', logo: 'ncs.jpg', dataAiHint: 'MSME logo' },
 ]
 
 export default function TrustedBy() {
@@ -28,7 +28,7 @@ export default function TrustedBy() {
                         <div className="mt-4 flex flex-wrap items-center justify-center gap-x-8 gap-y-4 lg:gap-x-12">
                             {techLogos.map(p => (
                             <div key={p.name} className="flex flex-col items-center gap-2 text-xl font-semibold text-muted-foreground">
-                                <Image src={p.logo} alt={`${p.name} logo`} width={140} height={70} data-ai-hint={p.dataAiHint} className="object-contain rounded-md border bg-card p-2 shadow-sm transition-transform duration-300 ease-in-out hover:scale-105" />
+                                <Image src={`/${p.logo}`} alt={`${p.name} logo`} width={140} height={70} data-ai-hint={p.dataAiHint} className="object-contain rounded-md border bg-card p-2 shadow-sm transition-transform duration-300 ease-in-out hover:scale-105" />
                             </div>
                             ))}
                         </div>
@@ -40,7 +40,7 @@ export default function TrustedBy() {
                          <div className="mt-4 flex flex-wrap items-center justify-center gap-x-8 gap-y-4 lg:gap-x-12">
                             {accreditationLogos.map(p => (
                             <div key={p.name} className="flex flex-col items-center gap-2 text-xl font-semibold text-muted-foreground">
-                                <Image src={p.logo} alt={`${p.name} logo`} width={140} height={70} data-ai-hint={p.dataAiHint} className="object-contain rounded-md border bg-card p-2 shadow-sm transition-transform duration-300 ease-in-out hover:scale-105" />
+                                <Image src={`/${p.logo}`} alt={`${p.name} logo`} width={140} height={70} data-ai-hint={p.dataAiHint} className="object-contain rounded-md border bg-card p-2 shadow-sm transition-transform duration-300 ease-in-out hover:scale-105" />
                             </div>
                             ))}
                         </div>
