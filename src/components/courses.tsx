@@ -21,7 +21,7 @@ const courses = [
   {
     title: 'Full-Stack Java Developer',
     instructor: 'Arjun Kumar',
-    image: 'java.webp',
+    image: '/images/java.webp',
     dataAiHint: 'java code editor',
     tags: ['Live', 'Online'],
     syllabus: [
@@ -35,7 +35,7 @@ const courses = [
   {
     title: 'Full-Stack Python Developer',
     instructor: 'Lakshmi Iyer',
-    image: 'python.jpg',
+    image: '/images/python.jpg',
     dataAiHint: 'python code screen',
     tags: ['Live', 'Online'],
     syllabus: [
@@ -49,7 +49,7 @@ const courses = [
   {
     title: 'AI & Machine Learning',
     instructor: 'Samuel Green',
-    image: 'ai&ml.jpg',
+    image: '/images/ai&ml.jpg',
     dataAiHint: 'AI fullstack',
     tags: ['Live', 'Online'],
     syllabus: [
@@ -63,7 +63,7 @@ const courses = [
   {
     title: 'JavaScript Developer',
     instructor: 'Emily White',
-    image: 'javascript.png',
+    image: '/images/javascript.png',
     dataAiHint: 'JavaScript code',
     tags: ['Live', 'Online'],
     syllabus: [
@@ -77,7 +77,7 @@ const courses = [
   {
     title: 'React Developer',
     instructor: 'Chris Brown',
-    image: 'react.png',
+    image: '/images/react.png',
     dataAiHint: 'React code component',
     tags: ['Live', 'Online'],
     syllabus: [
@@ -91,7 +91,7 @@ const courses = [
   {
     title: 'SQL Developer',
     instructor: 'Prakash Rao',
-    image: 'sql.jpg',
+    image: '/images/sql.jpg',
     dataAiHint: 'SQL database query',
     tags: ['Live', 'Online'],
     syllabus: [
@@ -124,7 +124,7 @@ export default function Courses() {
             <Card key={course.title} className="flex flex-col">
               <CardHeader className="pb-4">
                 <Image
-                  src={`/${course.image}`}
+                  src={course.image}
                   width="600"
                   height="400"
                   alt={course.title}

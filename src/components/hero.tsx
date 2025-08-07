@@ -28,7 +28,7 @@ export default function Hero() {
             </div>
           </div>
           <Image
-            src="/main.avif" 
+            src="/images/main.avif" 
             width="600"
             height="400"
             alt="Hero"

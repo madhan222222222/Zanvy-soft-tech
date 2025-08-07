@@ -22,14 +22,14 @@ const testimonials = [
 ];
 
 const partners = [
-  { name: 'HCL', logo: 'hcl.png', dataAiHint: 'HCL logo' },
-  { name: 'Wipro', logo: 'wib.png', dataAiHint: 'Wipro logo' },
-  { name: 'TCS', logo: 'tcs.jpg', dataAiHint: 'TCS logo' },
-  { name: 'Cognizant', logo: 'cog.jpg', dataAiHint: 'Cognizant logo' },
-  { name: 'Zoho', logo: 'zoho.png', dataAiHint: 'Zoho logo' },
-  { name: 'Sutherland', logo: 'suth.png', dataAiHint: 'Sutherland logo' },
-  { name: 'Infosys', logo: 'info.jpg', dataAiHint: 'Infosys logo' },
-  { name: 'Photon', logo: 'ph.png', dataAiHint: 'Photon logo' },
+  { name: 'HCL', logo: '/images/hcl.png', dataAiHint: 'HCL logo' },
+  { name: 'Wipro', logo: '/images/wib.png', dataAiHint: 'Wipro logo' },
+  { name: 'TCS', logo: '/images/tcs.jpg', dataAiHint: 'TCS logo' },
+  { name: 'Cognizant', logo: '/images/cog.jpg', dataAiHint: 'Cognizant logo' },
+  { name: 'Zoho', logo: '/images/zoho.png', dataAiHint: 'Zoho logo' },
+  { name: 'Sutherland', logo: '/images/suth.png', dataAiHint: 'Sutherland logo' },
+  { name: 'Infosys', logo: '/images/info.jpg', dataAiHint: 'Infosys logo' },
+  { name: 'Photon', logo: '/images/ph.png', dataAiHint: 'Photon logo' },
 ];
 
 export default function Placements() {
@@ -87,7 +87,7 @@ export default function Placements() {
           <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-4 lg:gap-x-12">
             {partners.map(p => (
               <div key={p.name} className="flex flex-col items-center gap-2 text-xl font-semibold text-muted-foreground transition-colors hover:text-foreground">
-                <Image src={`/${p.logo}`} alt={`${p.name} logo`} width={140} height={70} data-ai-hint={p.dataAiHint} className="object-contain rounded-md border bg-card p-2 shadow-sm transition-transform duration-300 ease-in-out hover:scale-105" />
+                <Image src={p.logo} alt={`${p.name} logo`} width={140} height={70} data-ai-hint={p.dataAiHint} className="object-contain rounded-md border bg-card p-2 shadow-sm transition-transform duration-300 ease-in-out hover:scale-105" />
               </div>
             ))}
           </div>
