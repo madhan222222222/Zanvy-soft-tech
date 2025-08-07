@@ -1,18 +1,35 @@
 import { initializeApp, getApps, getApp } from 'firebase/app';
-import { getFirestore } from 'firebase/firestore';
+import { getFirestore, enableIndexedDbPersistence } from 'firebase/firestore';
 
 const firebaseConfig = {
-  projectId: "skillselevate-jgwet",
-  appId: "1:137479009081:web:565fd46c6e053f1affeee8",
-  storageBucket: "skillselevate-jgwet.firebasestorage.app",
-  apiKey: "AIzaSyBqQvUgy0__Tyo6CIBYJZGyLshkQSskZ08",
-  authDomain: "skillselevate-jgwet.firebaseapp.com",
+  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
+  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
+  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
+  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
+  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
+  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
   measurementId: "",
-  messagingSenderId: "137479009081"
 };
 
 // Initialize Firebase
 const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
 const db = getFirestore(app);
+
+// Enable offline persistence
+if (typeof window !== 'undefined') {
+    enableIndexedDbPersistence(db)
+      .catch((err) => {
+          if (err.code == 'failed-precondition') {
+              // Multiple tabs open, persistence can only be enabled
+              // in one tab at a time.
+              console.warn('Firestore persistence failed: failed-precondition. Multiple tabs open?');
+          } else if (err.code == 'unimplemented') {
+              // The current browser does not support all of the
+              // features required to enable persistence
+              console.warn('Firestore persistence failed: unimplemented. Browser not supported.');
+          }
+      });
+}
+
 
 export { app, db };

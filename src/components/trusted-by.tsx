@@ -2,18 +2,18 @@
 import Image from "next/image";
 
 const techLogos = [
-    { name: 'Java', logo: 'https://placehold.co/140x70.png', dataAiHint: 'Java logo' },
-    { name: 'Python', logo: 'https://placehold.co/140x70.png', dataAiHint: 'Python logo' },
-    { name: 'JavaScript', logo: 'https://placehold.co/140x70.png', dataAiHint: 'JavaScript logo' },
-    { name: 'React', logo: 'https://placehold.co/140x70.png', dataAiHint: 'React logo' },
-    { name: 'SQL', logo: 'https://placehold.co/140x70.png', dataAiHint: 'SQL logo' },
-    { name: 'AI', logo: 'https://placehold.co/140x70.png', dataAiHint: 'AI logo' },
-    { name: 'Angular', logo: 'https://placehold.co/140x70.png', dataAiHint: 'Angular logo' },
+    { name: 'Java', logo: '/images/j.png', dataAiHint: 'Java logo' },
+    { name: 'Python', logo: '/images/p.jpg', dataAiHint: 'Python logo' },
+    { name: 'JavaScript', logo: '/images/jss.png', dataAiHint: 'JavaScript logo' },
+    { name: 'React', logo: '/images/re.png', dataAiHint: 'React logo' },
+    { name: 'SQL', logo: '/images/mg.jpg', dataAiHint: 'SQL logo' },
+    { name: 'AI', logo: '/images/madan.webp', dataAiHint: 'AI logo' },
+    { name: 'Angular', logo: '/images/an.png', dataAiHint: 'Angular logo' },
 ];
 
 const accreditationLogos = [
-    { name: 'Udyam', logo: 'https://placehold.co/140x70.png', dataAiHint: 'Udyam logo' },
-    { name: 'MSME', logo: 'https://placehold.co/140x70.png', dataAiHint: 'MSME logo' },
+    { name: 'Udyam', logo: '/images/msme.jpg', dataAiHint: 'Udyam logo' },
+    { name: 'MSME', logo: '/images/ncs.jpg', dataAiHint: 'MSME logo' },
 ]
 
 export default function TrustedBy() {
